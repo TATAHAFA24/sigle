@@ -1,0 +1,436 @@
+{% extends "masterapp.jinja2" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2></h2>
+
+    <div class="row mt-4">
+        <!-- Spinner 1: Region -->
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="regionSelect">Région</label>
+                <select id="regionSelect" name="region" class="form-control" required>
+                    <option value="">Sélectionner une région</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Spinner 2: District -->
+        <div class="col-md-4">
+            <div class="form-group">
+                <label for="districtSelect">District</label>
+                <select id="districtSelect" name="district" class="form-control" required>
+                    <option value="">Sélectionner un district</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton Télécharger PDF -->
+    <div class="mt-4">
+        <button type="button" class="btn btn-success" id="downloadPdfBtn">
+            <i class="fas fa-download"></i> Télécharger PDF
+        </button>
+    </div>
+
+    <!-- Tableau des résultats -->
+    <div class="mt-5">
+        <h3>Résultats Statistiques</h3>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Électeurs</th>
+                    <th>Homme</th>
+                    <th>Femme</th>
+                    <th>Âge < 34 ans</th>
+                </tr>
+            </thead>
+            <tbody id="resultatsTableau">
+                <tr>
+                    <td colspan="4" class="text-center">Aucune donnée</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Diagrammes circulaires -->
+    <div class="row mt-5">
+        <!-- Diagramme 1: Répartition par sexe -->
+        <div class="col-md-6" style="display: flex; flex-direction: column; align-items: center;">
+            <h4 class="text-center">Répartition par Sexe</h4>
+            <div style="width: 100%; max-width: 350px; height: auto;">
+                <canvas id="chartSexe"></canvas>
+            </div>
+        </div>
+
+        <!-- Diagramme 2: Âge < 34 ans -->
+        <div class="col-md-6" style="display: flex; flex-direction: column; align-items: center;">
+            <h4 class="text-center">Électeurs < 34 ans</h4>
+            <div style="width: 100%; max-width: 350px; height: auto;">
+                <canvas id="chartAge"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charger Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- Charger jsPDF et html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const regionSelect = document.getElementById('regionSelect');
+        const districtSelect = document.getElementById('districtSelect');
+
+        // Fetch regions on page load
+        fetchRegions();
+
+        // Event listeners for cascading dropdowns
+        regionSelect.addEventListener('change', function() {
+            if (this.value) {
+                fetchDistricts(this.value);
+            } else {
+                clearSelect(districtSelect);
+            }
+        });
+
+        // Fetch regions on page load
+        async function fetchRegions() {
+            try {
+                const response = await fetch('/api/regions');
+                const regions = await response.json();
+                populateSelect(regionSelect, regions, 'CODE_REGION', 'LIBELLE_REGION');
+            } catch (error) {
+                console.error('Erreur lors du chargement des régions:', error);
+            }
+        }
+
+        // Fetch Districts by Region
+        async function fetchDistricts(regionCode) {
+            if (!regionCode) return;
+            try {
+                const response = await fetch(`/api/districts?region=${regionCode}`);
+                const districts = await response.json();
+                populateSelect(districtSelect, districts, 'code_district', 'libelle_district');
+            } catch (error) {
+                console.error('Erreur lors du chargement des districts:', error);
+            }
+        }
+
+        // Populate a select element with items
+        function populateSelect(selectElement, items, valueKey, labelKey) {
+            selectElement.innerHTML = `<option value="">Sélectionner</option>`;
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item[valueKey];
+                option.text = `${item[valueKey]} ${item[labelKey]}`;
+                selectElement.appendChild(option);
+            });
+        }
+
+        // Clear a select element
+        function clearSelect(selectElement) {
+            selectElement.innerHTML = `<option value="">Sélectionner</option>`;
+        }
+
+        // Event listener sur le changement du district pour charger les statistiques
+        districtSelect.addEventListener('change', function() {
+            if (this.value) {
+                chargerStatistiques();
+            } else {
+                document.getElementById('resultatsTableau').innerHTML = 
+                    '<tr><td colspan="4" class="text-center">Aucune donnée</td></tr>';
+            }
+        });
+
+        // Fonction pour charger les statistiques
+        function chargerStatistiques() {
+            const district = districtSelect.value;
+
+            if (!district) {
+                document.getElementById('resultatsTableau').innerHTML = 
+                    '<tr><td colspan="4" class="text-center">Veuillez sélectionner un district</td></tr>';
+                return;
+            }
+
+            // Appeler l'API pour récupérer les statistiques
+            fetch('/api/stat', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    'district': district
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    afficherResultats(data.stats);
+                } else {
+                    console.error('Erreur:', data.error);
+                    document.getElementById('resultatsTableau').innerHTML = 
+                        '<tr><td colspan="4" class="text-center">Erreur lors du chargement</td></tr>';
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                document.getElementById('resultatsTableau').innerHTML = 
+                    '<tr><td colspan="4" class="text-center">Erreur de connexion</td></tr>';
+            });
+        }
+
+        // Fonction pour afficher les résultats dans le tableau
+        let chartSexe = null;
+        let chartAge = null;
+
+        function afficherResultats(stats) {
+            const tableau = document.getElementById('resultatsTableau');
+            tableau.innerHTML = `
+                <tr>
+                    <td>${stats.total}</td>
+                    <td>${stats.masculin}</td>
+                    <td>${stats.feminin}</td>
+                    <td>${stats.age_inf_34}</td>
+                </tr>
+            `;
+
+            // Créer les diagrammes circulaires
+            creerDiagrammeSexe(stats);
+            creerDiagrammeAge(stats);
+        }
+
+        // Fonction pour créer le diagramme circulaire du sexe
+        function creerDiagrammeSexe(stats) {
+            const ctx = document.getElementById('chartSexe').getContext('2d');
+            
+            // Détruire le graphique précédent s'il existe
+            if (chartSexe) {
+                chartSexe.destroy();
+            }
+
+            const total = stats.total;
+            const pourcentageFeminin = total > 0 ? ((stats.feminin / total) * 100).toFixed(2) : 0;
+            const pourcentageMasculin = total > 0 ? ((stats.masculin / total) * 100).toFixed(2) : 0;
+
+            chartSexe = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Femme', 'Homme'],
+                    datasets: [{
+                        data: [stats.feminin, stats.masculin],
+                        backgroundColor: ['#FF6384', '#36A2EB'],
+                        borderColor: ['#FF6384', '#36A2EB'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(2) : 0;
+                                    return label + ': ' + value + ' (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fonction pour créer le diagramme circulaire de l'âge
+        function creerDiagrammeAge(stats) {
+            const ctx = document.getElementById('chartAge').getContext('2d');
+            
+            // Détruire le graphique précédent s'il existe
+            if (chartAge) {
+                chartAge.destroy();
+            }
+
+            const total = stats.total;
+            const ageInf34 = stats.age_inf_34;
+            const age34Plus = total - ageInf34;
+            const pourcentageInf34 = total > 0 ? ((ageInf34 / total) * 100).toFixed(2) : 0;
+            const pourcentage34Plus = total > 0 ? ((age34Plus / total) * 100).toFixed(2) : 0;
+
+            chartAge = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['< 34 ans', '≥ 34 ans'],
+                    datasets: [{
+                        data: [ageInf34, age34Plus],
+                        backgroundColor: ['#4BC0C0', '#FFCE56'],
+                        borderColor: ['#4BC0C0', '#FFCE56'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(2) : 0;
+                                    return label + ': ' + value + ' (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Fonction pour télécharger le PDF
+        function telechargerPDF() {
+            const element = document.createElement('div');
+            element.style.padding = '20px';
+            element.style.backgroundColor = '#fff';
+            
+            // Créer un titre
+            /*const titre = document.createElement('h2');
+            titre.textContent = 'Statistiques des Électeurs';
+            titre.style.textAlign = 'center';
+            element.appendChild(titre);*/
+            
+            // Ajouter les informations de région et district
+            const info = document.createElement('p');
+            const regionText = document.querySelector('#regionSelect option:checked').text;
+            const districtText = document.querySelector('#districtSelect option:checked').text;
+            info.innerHTML = `<strong>Région:</strong> ${regionText}<br><strong>District:</strong> ${districtText}`;
+            info.style.marginBottom = '20px';
+            element.appendChild(info);
+            
+            // Ajouter le tableau
+            const tableauDiv = document.createElement('div');
+            tableauDiv.innerHTML = '<h3>Résultats Statistiques</h3>';
+            const tableauClone = document.querySelector('table').cloneNode(true);
+            tableauDiv.appendChild(tableauClone);
+            element.appendChild(tableauDiv);
+            
+            // Ajouter un retour à la ligne
+            element.appendChild(document.createElement('br'));
+            
+            // Ajouter les diagrammes
+            const chartsDiv = document.createElement('div');
+            chartsDiv.innerHTML = '<h3>Diagrammes</h3>';
+            
+            // Convertir les graphiques en images avec les pourcentages
+            const chartSexeCanvas = document.getElementById('chartSexe');
+            const chartAgeCanvas = document.getElementById('chartAge');
+            
+            if (chartSexeCanvas && chartAgeCanvas) {
+                const chartsContainer = document.createElement('div');
+                chartsContainer.style.display = 'flex';
+                chartsContainer.style.justifyContent = 'space-around';
+                chartsContainer.style.gap = '20px';
+                
+                // Diagramme 1: Sexe
+                const sexeWrapper = document.createElement('div');
+                sexeWrapper.style.flex = '1';
+                sexeWrapper.style.textAlign = 'center';
+                
+                const sexeTitle = document.createElement('p');
+                sexeTitle.innerHTML = '<strong>Répartition par Sexe</strong>';
+                sexeWrapper.appendChild(sexeTitle);
+                
+                const img1 = document.createElement('img');
+                img1.src = chartSexeCanvas.toDataURL();
+                img1.style.width = '100%';
+                img1.style.maxWidth = '250px';
+                sexeWrapper.appendChild(img1);
+                
+                // Ajouter les pourcentages pour le sexe
+                const statsSexe = document.createElement('p');
+                const totalElecteurs = parseInt(document.querySelector('#resultatsTableau tr td').textContent);
+                const masculin = parseInt(document.querySelector('#resultatsTableau tr td:nth-child(2)').textContent);
+                const feminin = parseInt(document.querySelector('#resultatsTableau tr td:nth-child(3)').textContent);
+                const pctMasculin = totalElecteurs > 0 ? ((masculin / totalElecteurs) * 100).toFixed(2) : 0;
+                const pctFeminin = totalElecteurs > 0 ? ((feminin / totalElecteurs) * 100).toFixed(2) : 0;
+                statsSexe.innerHTML = `Homme: ${pctMasculin}% (${masculin})<br>Femme: ${pctFeminin}% (${feminin})`;
+                statsSexe.style.fontSize = '12px';
+                sexeWrapper.appendChild(statsSexe);
+                
+                chartsContainer.appendChild(sexeWrapper);
+                
+                // Diagramme 2: Âge
+                const ageWrapper = document.createElement('div');
+                ageWrapper.style.flex = '1';
+                ageWrapper.style.textAlign = 'center';
+                
+                const ageTitle = document.createElement('p');
+                ageTitle.innerHTML = '<strong>Électeurs < 34 ans</strong>';
+                ageWrapper.appendChild(ageTitle);
+                
+                const img2 = document.createElement('img');
+                img2.src = chartAgeCanvas.toDataURL();
+                img2.style.width = '100%';
+                img2.style.maxWidth = '250px';
+                ageWrapper.appendChild(img2);
+                
+                // Ajouter les pourcentages pour l'âge
+                const statsAge = document.createElement('p');
+                const ageInf34 = parseInt(document.querySelector('#resultatsTableau tr td:nth-child(4)').textContent);
+                const age34Plus = totalElecteurs - ageInf34;
+                const pctInf34 = totalElecteurs > 0 ? ((ageInf34 / totalElecteurs) * 100).toFixed(2) : 0;
+                const pct34Plus = totalElecteurs > 0 ? ((age34Plus / totalElecteurs) * 100).toFixed(2) : 0;
+                statsAge.innerHTML = `< 34 ans: ${pctInf34}% (${ageInf34})<br>≥ 34 ans: ${pct34Plus}% (${age34Plus})`;
+                statsAge.style.fontSize = '12px';
+                ageWrapper.appendChild(statsAge);
+                
+                chartsContainer.appendChild(ageWrapper);
+                chartsDiv.appendChild(chartsContainer);
+            }
+            
+            element.appendChild(chartsDiv);
+            
+            // Générer le PDF
+            const opt = {
+                margin: 10,
+                filename: 'statistiques_electeurs.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        // Event listener pour le bouton PDF
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        if (downloadPdfBtn) {
+            downloadPdfBtn.addEventListener('click', function() {
+                if (document.getElementById('resultatsTableau').innerHTML.includes('Aucune donnée')) {
+                    alert('Veuillez d\'abord charger des données DISTRICT');
+                } else {
+                    telechargerPDF();
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

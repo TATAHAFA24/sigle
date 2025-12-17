@@ -1,0 +1,56 @@
+{% extends "masterapp.jinja2" %}
+
+{% block content %}
+
+
+
+<div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
+
+            <h4>Ajouter un utilisateur </h4>
+          </div>
+        </div>
+        <div class="col-lg-10 offset-lg-1">
+
+      <form method="POST" action="{{ request.route_url('add_user') }}">
+    <div class="form-group">
+        <fieldset><label for="typeuser">Type d'utilisateur</label></fieldset>
+        <fieldset><select name="typeuser" id="typeuser" class="form-control">
+            {% for typeuser in typeusers %}
+                <option value="{{ typeuser.code_typeuser }}">{{ typeuser.libelle_typeuser }}</option>
+            {% endfor %}
+        </select>
+        </fieldset>
+    </div>
+    <div class="form-group">
+        <fieldset><label for="district">District</label></fieldset>
+        <fieldset><select name="district" id="district" class="form-control">
+            {% for district in districts %}
+                <option value="{{ district.code_district }}">{{ district.libelle_district }}</option>
+            {% endfor %}
+        </select></fieldset>
+    </div>
+    <div class="form-group">
+        <fieldset><label for="nom_userinfo">Nom</label></fieldset>
+        <fieldset><input type="text" name="nom_userinfo" id="nom_userinfo" class="form-control"></fieldset>
+    </div>
+    <div class="form-group">
+        <fieldset><label for="prenom_userinfo">Prénom</label></fieldset>
+        <fieldset><input type="text" name="prenom_userinfo" id="prenom_userinfo" class="form-control"></fieldset>
+    </div>
+    <div class="form-group">
+        <fieldset><label for="mdp_userinfo">Mot de passe</label></fieldset>
+        <fieldset><input type="password" name="mdp_userinfo" id="mdp_userinfo" class="form-control"></fieldset>
+    </div>
+    <div class="form-group">
+        <fieldset><label for="login">Login</label></fieldset>
+        <fieldset><input type="text" name="login" id="login" class="form-control"></fieldset>
+    </div>
+    <div>
+    <button type="submit" class="orange-button">Ajouter</button>
+    </div>
+</form>
+
+
+        </div>
+{% endblock %}

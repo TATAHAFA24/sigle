@@ -1,0 +1,1023 @@
+[Fri Nov 14 09:54:33.654781 2025] [wsgi:error] [pid 1996:tid 1356] [client ::1:56919] Target WSGI script not found or unable to stat: F:/projets/sigle/wsgi.py
+[Fri Nov 14 09:54:33.719606 2025] [wsgi:error] [pid 1996:tid 1356] [client ::1:56919] Target WSGI script not found or unable to stat: F:/projets/sigle/wsgi.py, referer: http://localhost/
+[Fri Nov 14 10:03:33.748840 2025] [wsgi:error] [pid 20488:tid 1344] [client ::1:57139] Valeur de name depuis le formulaire : Admin\r, referer: http://localhost/
+[Fri Nov 14 10:03:33.748840 2025] [wsgi:error] [pid 20488:tid 1344] [client ::1:57139] Valeur de password depuis le formulaire : b'Admin'\r, referer: http://localhost/
+[Fri Nov 14 10:03:33.748840 2025] [wsgi:error] [pid 20488:tid 1344] [client ::1:57139] Session obtenue dans login_submit : <sqlalchemy.orm.session.Session object at 0x0000015AA86183E0>\r, referer: http://localhost/
+[Fri Nov 14 10:03:33.785739 2025] [wsgi:error] [pid 20488:tid 1344] [client ::1:57139] Utilisateur trouv\xc3\xa9 : <sigle.models.models.User object at 0x0000015AAA02CFE0>\r, referer: http://localhost/
+[Fri Nov 14 10:26:51.503363 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57563] Valeur de name depuis le formulaire : Admin\r, referer: http://localhost/
+[Fri Nov 14 10:26:51.503363 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57563] Valeur de password depuis le formulaire : b'Admin'\r, referer: http://localhost/
+[Fri Nov 14 10:26:51.503363 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57563] Session obtenue dans login_submit : <sqlalchemy.orm.session.Session object at 0x0000026279E170B0>\r, referer: http://localhost/
+[Fri Nov 14 10:26:51.546246 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57563] Utilisateur trouv\xc3\xa9 : <sigle.models.models.User object at 0x0000026277838500>\r, referer: http://localhost/
+[Fri Nov 14 10:27:39.978773 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57592] compteur = <Computeur(IDF='1', IDFDOCREFERENCE='33010101010001', COMPTEUR='4')> latest_num_ligne = None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:48.919871 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:48.919871 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] T\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:48.919871 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:48.920868 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.029576 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.078447 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.078447 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] Ta\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.078447 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.078447 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.080442 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.295866 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.295866 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] Tat\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.295866 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.295866 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.298857 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.406570 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.407567 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.407567 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.407567 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:49.409563 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.246631 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.246631 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.246631 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.246631 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.250620 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.257600 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] mod_wsgi (pid=18752): Exception occurred processing WSGI script 'F:/projets/sigle/sigle/wsgi.py'., referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] cx_Oracle.DatabaseError: ORA-01847: day of month must be between 1 and last day of month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] The above exception was the direct cause of the following exception:\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.270566 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 270, in __call__\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = self.execution_policy(environ, self)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 276, in default_execution_policy\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return router.invoke_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 245, in invoke_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = handle_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 43, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = _error_handler(request, exc)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 17, in _error_handler\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     reraise(*exc_info)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\util.py", line 733, in reraise\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     raise value\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 41, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = handler(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 143, in handle_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = _call_view(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\view.py", line 674, in _call_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = view_callable(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 170, in attr_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 196, in predicate_wrapper\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 427, in rendered_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     result = view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]              ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 141, in _requestonly_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     response = view(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\sigle\\sigle\\views\\saisieElecteur\\saisie_electeur.py", line 378, in filtrer_electeurs\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     result = session.execute(text(sql_query), params)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2362, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return self._execute_internal(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2256, in _execute_internal\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     result = conn.execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]              ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1418, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return meth(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py", line 515, in _execute_on_connection\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return connection._execute_clauseelement(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1640, in _execute_clauseelement\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     ret = self._execute_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]           ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1846, in _execute_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     return self._exec_single_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]            ^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1986, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     self._handle_dbapi_exception(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 2355, in _handle_dbapi_exception\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) ORA-01847: day of month must be between 1 and last day of month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] [SQL: \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     SELECT *\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     FROM (\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]         SELECT electeur."IDFELECT" AS "electeur_IDFELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."CODE_BV" AS "electeur_CODE_BV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."NUM_USERINFO" AS "electeur_NUM_USERINFO", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."IDFDOCREFERENCE" AS "electeur_IDFDOCREFERENCE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."NUMELECT" AS "electeur_NUMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."IDENTIFIANT" AS "electeur_IDENTIFIANT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."NOMELECT" AS "electeur_NOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."PRENOMELECT" AS "electeur_PRENOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."SEXE" AS "electeur_SEXE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."DATENAISS" AS "electeur_DATENAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."NEVERS" AS "electeur_NEVERS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."LIEUNAISS" AS "electeur_LIEUNAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."CINELECT" AS "electeur_CINELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."DATEDELIV" AS "electeur_DATEDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."LIEUDELIV" AS "electeur_LIEUDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."PROFESSION" AS "electeur_PROFESSION", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.271563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."ADRESSE" AS "electeur_ADRESSE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."NOMPEREELECT" AS "electeur_NOMPEREELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]                electeur."NOMMEREELECT" AS "electeur_NOMMEREELECT"\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]         FROM electeur\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]         WHERE 1=1\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]      AND lower(electeur."NOMELECT") LIKE lower(:nomelect) AND lower(electeur."PRENOMELECT") LIKE lower(:prenomelect) AND electeur."DATENAISS" = :date_naissance\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     )\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     WHERE ROWNUM <= 10\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604]     ]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] [parameters: {'nomelect': 'TOTO%', 'prenomelect': 'Tata%', 'date_naissance': '0001-10-10'}]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.272561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57604] (Background on this error at: https://sqlalche.me/e/20/4xp6)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.645564 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.646561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.646561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.646561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.658529 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.660525 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] mod_wsgi (pid=18752): Exception occurred processing WSGI script 'F:/projets/sigle/sigle/wsgi.py'., referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.661521 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.661521 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.661521 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.661521 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.661521 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.661521 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] cx_Oracle.DatabaseError: ORA-01847: day of month must be between 1 and last day of month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] The above exception was the direct cause of the following exception:\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 270, in __call__\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = self.execution_policy(environ, self)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 276, in default_execution_policy\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return router.invoke_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 245, in invoke_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = handle_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 43, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = _error_handler(request, exc)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 17, in _error_handler\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     reraise(*exc_info)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\util.py", line 733, in reraise\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     raise value\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 41, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = handler(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 143, in handle_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = _call_view(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\view.py", line 674, in _call_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = view_callable(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 170, in attr_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 196, in predicate_wrapper\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 427, in rendered_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     result = view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]              ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 141, in _requestonly_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     response = view(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\sigle\\sigle\\views\\saisieElecteur\\saisie_electeur.py", line 378, in filtrer_electeurs\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     result = session.execute(text(sql_query), params)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2362, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return self._execute_internal(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2256, in _execute_internal\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     result = conn.execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]              ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1418, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return meth(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py", line 515, in _execute_on_connection\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return connection._execute_clauseelement(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1640, in _execute_clauseelement\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     ret = self._execute_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]           ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1846, in _execute_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     return self._exec_single_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]            ^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1986, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     self._handle_dbapi_exception(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 2355, in _handle_dbapi_exception\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) ORA-01847: day of month must be between 1 and last day of month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] [SQL: \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     SELECT *\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     FROM (\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]         SELECT electeur."IDFELECT" AS "electeur_IDFELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."CODE_BV" AS "electeur_CODE_BV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."NUM_USERINFO" AS "electeur_NUM_USERINFO", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."IDFDOCREFERENCE" AS "electeur_IDFDOCREFERENCE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."NUMELECT" AS "electeur_NUMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."IDENTIFIANT" AS "electeur_IDENTIFIANT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."NOMELECT" AS "electeur_NOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."PRENOMELECT" AS "electeur_PRENOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."SEXE" AS "electeur_SEXE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."DATENAISS" AS "electeur_DATENAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."NEVERS" AS "electeur_NEVERS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."LIEUNAISS" AS "electeur_LIEUNAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."CINELECT" AS "electeur_CINELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."DATEDELIV" AS "electeur_DATEDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."LIEUDELIV" AS "electeur_LIEUDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."PROFESSION" AS "electeur_PROFESSION", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."ADRESSE" AS "electeur_ADRESSE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."NOMPEREELECT" AS "electeur_NOMPEREELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]                electeur."NOMMEREELECT" AS "electeur_NOMMEREELECT"\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]         FROM electeur\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]         WHERE 1=1\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]      AND lower(electeur."NOMELECT") LIKE lower(:nomelect) AND lower(electeur."PRENOMELECT") LIKE lower(:prenomelect) AND electeur."DATENAISS" = :date_naissance\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     )\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     WHERE ROWNUM <= 10\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599]     ]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] [parameters: {'nomelect': 'TOTO%', 'prenomelect': 'Tata%', 'date_naissance': '0019-10-10'}]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:54.662518 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57599] (Background on this error at: https://sqlalche.me/e/20/4xp6)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.118300 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.118300 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.118300 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.118300 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.120296 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.122289 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] mod_wsgi (pid=18752): Exception occurred processing WSGI script 'F:/projets/sigle/sigle/wsgi.py'., referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] cx_Oracle.DatabaseError: ORA-01843: not a valid month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] The above exception was the direct cause of the following exception:\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.123286 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 270, in __call__\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = self.execution_policy(environ, self)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 276, in default_execution_policy\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return router.invoke_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 245, in invoke_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = handle_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 43, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = _error_handler(request, exc)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 17, in _error_handler\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     reraise(*exc_info)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\util.py", line 733, in reraise\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     raise value\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 41, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = handler(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 143, in handle_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = _call_view(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\view.py", line 674, in _call_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = view_callable(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 170, in attr_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 196, in predicate_wrapper\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 427, in rendered_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     result = view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]              ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 141, in _requestonly_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     response = view(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\sigle\\sigle\\views\\saisieElecteur\\saisie_electeur.py", line 378, in filtrer_electeurs\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     result = session.execute(text(sql_query), params)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2362, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return self._execute_internal(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2256, in _execute_internal\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     result = conn.execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]              ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1418, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return meth(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py", line 515, in _execute_on_connection\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return connection._execute_clauseelement(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1640, in _execute_clauseelement\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     ret = self._execute_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]           ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1846, in _execute_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     return self._exec_single_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]            ^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1986, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     self._handle_dbapi_exception(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 2355, in _handle_dbapi_exception\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) ORA-01843: not a valid month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] [SQL: \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     SELECT *\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     FROM (\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]         SELECT electeur."IDFELECT" AS "electeur_IDFELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."CODE_BV" AS "electeur_CODE_BV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."NUM_USERINFO" AS "electeur_NUM_USERINFO", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."IDFDOCREFERENCE" AS "electeur_IDFDOCREFERENCE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."NUMELECT" AS "electeur_NUMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."IDENTIFIANT" AS "electeur_IDENTIFIANT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."NOMELECT" AS "electeur_NOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."PRENOMELECT" AS "electeur_PRENOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."SEXE" AS "electeur_SEXE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."DATENAISS" AS "electeur_DATENAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."NEVERS" AS "electeur_NEVERS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."LIEUNAISS" AS "electeur_LIEUNAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."CINELECT" AS "electeur_CINELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."DATEDELIV" AS "electeur_DATEDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."LIEUDELIV" AS "electeur_LIEUDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."PROFESSION" AS "electeur_PROFESSION", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."ADRESSE" AS "electeur_ADRESSE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."NOMPEREELECT" AS "electeur_NOMPEREELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]                electeur."NOMMEREELECT" AS "electeur_NOMMEREELECT"\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]         FROM electeur\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]         WHERE 1=1\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]      AND lower(electeur."NOMELECT") LIKE lower(:nomelect) AND lower(electeur."PRENOMELECT") LIKE lower(:prenomelect) AND electeur."DATENAISS" = :date_naissance\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     )\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     WHERE ROWNUM <= 10\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606]     ]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] [parameters: {'nomelect': 'TOTO%', 'prenomelect': 'Tata%', 'date_naissance': '0199-10-10'}]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.124283 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57606] (Background on this error at: https://sqlalche.me/e/20/4xp6)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.398551 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.398551 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.398551 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.398551 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.400545 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.401542 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] mod_wsgi (pid=18752): Exception occurred processing WSGI script 'F:/projets/sigle/sigle/wsgi.py'., referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] cx_Oracle.DatabaseError: ORA-01843: not a valid month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] The above exception was the direct cause of the following exception:\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.403537 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 270, in __call__\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = self.execution_policy(environ, self)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 276, in default_execution_policy\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return router.invoke_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 245, in invoke_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = handle_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 43, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = _error_handler(request, exc)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 17, in _error_handler\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     reraise(*exc_info)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\util.py", line 733, in reraise\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     raise value\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 41, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = handler(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 143, in handle_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = _call_view(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\view.py", line 674, in _call_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = view_callable(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 170, in attr_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 196, in predicate_wrapper\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 427, in rendered_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     result = view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]              ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 141, in _requestonly_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     response = view(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\sigle\\sigle\\views\\saisieElecteur\\saisie_electeur.py", line 378, in filtrer_electeurs\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     result = session.execute(text(sql_query), params)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2362, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return self._execute_internal(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2256, in _execute_internal\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     result = conn.execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]              ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1418, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return meth(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py", line 515, in _execute_on_connection\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return connection._execute_clauseelement(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1640, in _execute_clauseelement\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     ret = self._execute_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]           ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1846, in _execute_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     return self._exec_single_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]            ^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1986, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     self._handle_dbapi_exception(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 2355, in _handle_dbapi_exception\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) ORA-01843: not a valid month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] [SQL: \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     SELECT *\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     FROM (\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]         SELECT electeur."IDFELECT" AS "electeur_IDFELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."CODE_BV" AS "electeur_CODE_BV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."NUM_USERINFO" AS "electeur_NUM_USERINFO", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."IDFDOCREFERENCE" AS "electeur_IDFDOCREFERENCE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."NUMELECT" AS "electeur_NUMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."IDENTIFIANT" AS "electeur_IDENTIFIANT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."NOMELECT" AS "electeur_NOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."PRENOMELECT" AS "electeur_PRENOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."SEXE" AS "electeur_SEXE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."DATENAISS" AS "electeur_DATENAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."NEVERS" AS "electeur_NEVERS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."LIEUNAISS" AS "electeur_LIEUNAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."CINELECT" AS "electeur_CINELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."DATEDELIV" AS "electeur_DATEDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."LIEUDELIV" AS "electeur_LIEUDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."PROFESSION" AS "electeur_PROFESSION", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."ADRESSE" AS "electeur_ADRESSE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."NOMPEREELECT" AS "electeur_NOMPEREELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]                electeur."NOMMEREELECT" AS "electeur_NOMMEREELECT"\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]         FROM electeur\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.404534 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]         WHERE 1=1\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.405531 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]      AND lower(electeur."NOMELECT") LIKE lower(:nomelect) AND lower(electeur."PRENOMELECT") LIKE lower(:prenomelect) AND electeur."DATENAISS" = :date_naissance\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.405531 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     )\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.405531 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     WHERE ROWNUM <= 10\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.405531 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607]     ]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.405531 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] [parameters: {'nomelect': 'TOTO%', 'prenomelect': 'Tata%', 'date_naissance': '1995-10-10'}]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:55.405531 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57607] (Background on this error at: https://sqlalche.me/e/20/4xp6)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.104646 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.104646 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.104646 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.104646 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.106640 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.223326 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.223326 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.223326 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.223326 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.225322 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.518539 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.518539 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.518539 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.518539 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.520531 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.606302 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.606302 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.606302 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.606302 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:27:59.608296 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:01.973975 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:01.973975 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:01.973975 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:01.973975 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:01.975968 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:02.365925 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:02.365925 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:02.365925 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:02.365925 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:02.366923 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57608] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.314398 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.314398 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.314398 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.314398 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.316393 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.455024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.455024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.455024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.455024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:52.457029 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.431739 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.431739 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.431739 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.431739 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.432737 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.614250 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.614250 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.614250 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.614250 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:54.616245 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:55.607596 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:55.607596 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:55.607596 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:55.607596 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:55.610587 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:56.638840 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:56.638840 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:56.638840 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:56.638840 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:56.640832 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.094619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.094619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.094619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.094619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.097611 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.295084 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.295084 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.295084 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.295084 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.297078 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.862567 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.862567 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.862567 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.862567 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:57.864561 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:58.471938 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:58.471938 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:58.471938 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:58.471938 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:58.474929 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.071335 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.071335 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.071335 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.071335 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.072334 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.278781 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.278781 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.278781 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.278781 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:28:59.280775 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.048376 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.048376 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.048376 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.048376 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.049374 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.512137 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.512137 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.512137 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.512137 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:02.513133 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:03.511466 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:03.511466 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:03.511466 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:03.511466 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:03.513460 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:04.582601 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:04.582601 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:04.582601 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:04.582601 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:04.584596 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.119493 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.119493 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.119493 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.119493 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.121487 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.631126 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.631126 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.631126 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.631126 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.633120 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.870486 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.870486 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.870486 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.870486 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:06.872480 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57615] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:13.880745 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:13.880745 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:13.880745 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:13.880745 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:13.882741 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.398361 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.398361 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.398361 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.398361 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.400356 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.582869 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.582869 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.582869 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.582869 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.584862 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.743440 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.743440 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.743440 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.743440 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.745433 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.903012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.903012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.903012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.903012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:14.905007 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.054609 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.054609 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.054609 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.054609 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.057599 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.207200 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.207200 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.207200 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.207200 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.209193 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.478474 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.479472 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.479472 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.479472 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.480468 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.639047 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.639047 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.639047 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.639047 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.641039 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.791637 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.791637 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.791637 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.791637 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.793631 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.919297 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.919297 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.919297 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.919297 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:15.921289 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:18.479453 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:18.479453 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:18.479453 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:18.479453 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:18.481446 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57618] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.494373 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.494373 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.494373 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.494373 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.496367 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.653945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.653945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.653945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.653945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:24.654942 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.541898 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.541898 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.541898 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.541898 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.543895 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.621686 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.621686 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.621686 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.621686 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:26.623679 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.488024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.488024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.488024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.488024 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.489022 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.598729 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.598729 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.598729 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.598729 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:29.600722 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.302845 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.302845 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.302845 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.302845 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.304839 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.375652 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.375652 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.375652 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.375652 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:30.376648 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:32.637604 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:32.638602 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:32.638602 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:32.638602 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:32.639599 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.448098 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.448098 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.448098 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.448098 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.450083 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.591706 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.591706 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.591706 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.591706 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.592703 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.950746 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.950746 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.950746 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.950746 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.952740 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.998619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.998619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.998619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:35.998619 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:36.000614 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:39.966012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:39.966012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:39.966012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:39.966012 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:39.967010 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:40.364945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:40.364945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:40.364945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:40.364945 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:40.366940 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.437079 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.437079 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.437079 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.437079 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.439075 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.669458 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.669458 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.669458 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.669458 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:41.671452 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:29:43.384872 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57620] Enregistrement r\xc3\xa9ussi\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:17.723563 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57663] compteur = <Computeur(IDF='1', IDFDOCREFERENCE='33010101010001', COMPTEUR='4')> latest_num_ligne = ('1  ',)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.990137 2025] [wsgi:error] [pid 18752:tid 1352] [client ::1:57676] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.990137 2025] [wsgi:error] [pid 18752:tid 1352] [client ::1:57676] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.990137 2025] [wsgi:error] [pid 18752:tid 1352] [client ::1:57676] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.990137 2025] [wsgi:error] [pid 18752:tid 1352] [client ::1:57676] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.995124 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57678] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.995124 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57678] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.995124 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57678] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.995124 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57678] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.999113 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.999113 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.999113 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:24.999113 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.050979 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57678] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.062942 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.062942 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.062942 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.062942 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.065935 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.066932 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.068930 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.068930 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.068930 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.068930 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.072916 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.072916 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.072916 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.072916 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.072916 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.078903 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.078903 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.078903 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.078903 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.078903 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.081892 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.082889 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.082889 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.082889 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.082889 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.084886 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.084886 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.084886 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.085882 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.085882 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.090868 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.090868 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.090868 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.091865 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.091865 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.096853 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.096853 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.096853 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.096853 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.096853 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.098847 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.099844 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.099844 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.099844 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.099844 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.101839 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.101839 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] mod_wsgi (pid=18752): Exception occurred processing WSGI script 'F:/projets/sigle/sigle/wsgi.py'., referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.101839 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.101839 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.104831 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57675] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.104831 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57675] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.104831 2025] [wsgi:error] [pid 18752:tid 1336] [client ::1:57679] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.104831 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57675] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.105829 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.105829 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57675] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.106845 2025] [wsgi:error] [pid 18752:tid 1352] [client ::1:57676] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.108820 2025] [wsgi:error] [pid 18752:tid 1356] [client ::1:57674] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.108820 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] cx_Oracle.DatabaseError: ORA-01843: not a valid month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] The above exception was the direct cause of the following exception:\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.109818 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] Traceback (most recent call last):\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 270, in __call__\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = self.execution_policy(environ, self)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 276, in default_execution_policy\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return router.invoke_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 245, in invoke_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = handle_request(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 43, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = _error_handler(request, exc)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 17, in _error_handler\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     reraise(*exc_info)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\util.py", line 733, in reraise\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     raise value\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\tweens.py", line 41, in excview_tween\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = handler(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\router.py", line 143, in handle_request\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = _call_view(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\view.py", line 674, in _call_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = view_callable(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 170, in attr_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\config\\views.py", line 196, in predicate_wrapper\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 427, in rendered_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     result = view(context, request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]              ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\pyramid\\viewderivers.py", line 141, in _requestonly_view\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     response = view(request)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\sigle\\sigle\\views\\saisieElecteur\\saisie_electeur.py", line 378, in filtrer_electeurs\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     result = session.execute(text(sql_query), params)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2362, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return self._execute_internal(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\orm\\session.py", line 2256, in _execute_internal\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     result = conn.execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]              ^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1418, in execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return meth(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\sql\\elements.py", line 515, in _execute_on_connection\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return connection._execute_clauseelement(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1640, in _execute_clauseelement\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     ret = self._execute_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]           ^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1846, in _execute_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     return self._exec_single_context(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]            ^^^^^^^^^^^^^^^^^^^^^^^^^^\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1986, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     self._handle_dbapi_exception(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 2355, in _handle_dbapi_exception\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\base.py", line 1967, in _exec_single_context\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     self.dialect.do_execute(\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.110815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]   File "F:\\projets\\sigle\\env\\Lib\\site-packages\\sqlalchemy\\engine\\default.py", line 941, in do_execute\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     cursor.execute(statement, parameters)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] sqlalchemy.exc.DatabaseError: (cx_Oracle.DatabaseError) ORA-01843: not a valid month\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] [SQL: \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     SELECT *\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     FROM (\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]         SELECT electeur."IDFELECT" AS "electeur_IDFELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."CODE_BV" AS "electeur_CODE_BV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."NUM_USERINFO" AS "electeur_NUM_USERINFO", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."IDFDOCREFERENCE" AS "electeur_IDFDOCREFERENCE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."NUMELECT" AS "electeur_NUMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."IDENTIFIANT" AS "electeur_IDENTIFIANT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."NOMELECT" AS "electeur_NOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."PRENOMELECT" AS "electeur_PRENOMELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."SEXE" AS "electeur_SEXE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."DATENAISS" AS "electeur_DATENAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."NEVERS" AS "electeur_NEVERS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."LIEUNAISS" AS "electeur_LIEUNAISS", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."CINELECT" AS "electeur_CINELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."DATEDELIV" AS "electeur_DATEDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."LIEUDELIV" AS "electeur_LIEUDELIV", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."PROFESSION" AS "electeur_PROFESSION", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."ADRESSE" AS "electeur_ADRESSE", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."NOMPEREELECT" AS "electeur_NOMPEREELECT", \r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]                electeur."NOMMEREELECT" AS "electeur_NOMMEREELECT"\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]         FROM electeur\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]         WHERE 1=1\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]      AND lower(electeur."NOMELECT") LIKE lower(:nomelect) AND lower(electeur."PRENOMELECT") LIKE lower(:prenomelect) AND electeur."DATENAISS" = :date_naissance\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     )\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     WHERE ROWNUM <= 10\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677]     ]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] [parameters: {'nomelect': 'TOTO%', 'prenomelect': 'Tata%', 'date_naissance': '1995-10-10'}]\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.111815 2025] [wsgi:error] [pid 18752:tid 1348] [client ::1:57677] (Background on this error at: https://sqlalche.me/e/20/4xp6)\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:25.129764 2025] [wsgi:error] [pid 18752:tid 1360] [client ::1:57675] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.695194 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.695194 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.695194 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.695194 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.697189 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.846789 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.846789 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.846789 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.846789 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:34.848783 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:35.950836 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:35.950836 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:35.950836 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:35.950836 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:35.951833 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:36.159279 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:36.159279 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:36.159279 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:36.159279 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:36.160275 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:37.167585 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:37.167585 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:37.167585 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:37.167585 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:37.169579 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.150955 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.150955 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.150955 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.150955 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.151952 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.654610 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.654610 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.654610 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.654610 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.656603 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.918901 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.918901 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.918901 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.918901 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:38.919900 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:39.887313 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:39.887313 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:39.887313 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:39.887313 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:39.888332 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:40.719090 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:40.719090 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:40.719090 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:40.719090 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:40.721084 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.335442 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.335442 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.335442 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.335442 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.336440 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.606718 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.606718 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.606718 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.606718 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:41.607714 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:44.406232 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:44.406232 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:44.406232 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:44.406232 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:44.407230 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:45.021587 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:45.022586 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:45.022586 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:45.022586 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:45.023582 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57695] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:52.839688 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57701] TOTO\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:52.839688 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57701] Tata\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:52.839688 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57701] 1920\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:52.839688 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57701] 330101010101\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:52.841683 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57701] None\r, referer: http://localhost/saisie_electeur
+[Fri Nov 14 10:31:55.090669 2025] [wsgi:error] [pid 18752:tid 1340] [client ::1:57701] Doublon d\xc3\xa9tect\xc3\xa9 : Un \xc3\xa9lecteur avec le m\xc3\xaame Nom (TOTO), Pr\xc3\xa9nom (Tata), CIN (205191004246) existe d\xc3\xa9j\xc3\xa0 dans cette fokontany.\r, referer: http://localhost/saisie_electeur
+[Mon Nov 17 08:23:59.168298 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60783] Valeur de name depuis le formulaire : Admin\r, referer: http://localhost/
+[Mon Nov 17 08:23:59.168298 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60783] Valeur de password depuis le formulaire : b'Admin'\r, referer: http://localhost/
+[Mon Nov 17 08:23:59.183256 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60783] Session obtenue dans login_submit : <sqlalchemy.orm.session.Session object at 0x0000021A2C83C620>\r, referer: http://localhost/
+[Mon Nov 17 08:23:59.284984 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60783] Utilisateur trouv\xc3\xa9 : <sigle.models.models.User object at 0x0000021A2C858110>\r, referer: http://localhost/
+[Mon Nov 17 08:25:04.050238 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Erreur s\xc3\xa9lectionn\xc3\xa9e : 0\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:04.050238 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Export Excel : False\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:09.059368 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Erreur s\xc3\xa9lectionn\xc3\xa9e : 1\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:09.059368 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Export Excel : False\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:12.250902 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Erreur s\xc3\xa9lectionn\xc3\xa9e : 4\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:12.251902 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Export Excel : False\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:15.353528 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Erreur s\xc3\xa9lectionn\xc3\xa9e : 7\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:25:15.354526 2025] [wsgi:error] [pid 24596:tid 1356] [client ::1:60899] Export Excel : False\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:26:00.166773 2025] [wsgi:error] [pid 24596:tid 1360] [client ::1:60928] Erreur s\xc3\xa9lectionn\xc3\xa9e : 7\r, referer: http://localhost/vraieanomalie
+[Mon Nov 17 08:26:00.166773 2025] [wsgi:error] [pid 24596:tid 1360] [client ::1:60928] Export Excel : True\r, referer: http://localhost/vraieanomalie

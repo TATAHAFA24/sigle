@@ -1,0 +1,41 @@
+{% extends "layout.jinja2" %}
+
+{% block content %}
+
+
+
+<div class="col-lg-6 offset-lg-3">
+          <div class="section-heading">
+
+            <h4>Authentification </h4>
+          </div>
+        </div>
+        <div class="col-lg-10 offset-lg-1">
+
+               <form action="/login" method="post">
+     <div class="col-lg-12">
+      <fieldset>
+        <label for="name">Username:</label>
+         </fieldset>
+         <fieldset>
+         <input type="text" id="LOGIN" name="LOGIN" required>
+           </fieldset>
+
+
+
+      </div>
+      <div class="col-lg-12">
+         <fieldset><label for="password">Password:</label> </fieldset>
+        <fieldset> <input type="password" id="mdp_userinfo" name="mdp_userinfo" required> </fieldset>
+      </div>
+      <div>
+        <button type="submit"  class="orange-button">Se connecter</button>
+      </div>
+      {% if error %}
+        <p class="error-message">{{ error }}</p>
+      {% endif %}
+    </form>
+
+
+        </div>
+{% endblock %}

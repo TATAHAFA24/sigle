@@ -1,0 +1,1 @@
+# Stat views package

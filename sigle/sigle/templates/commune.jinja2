@@ -1,0 +1,265 @@
+{% extends "masterapp.jinja2" %}
+
+{% block content %}
+
+<h1>Mise à jour commune</h1>
+
+<div class="modal-row">
+    <label for="modal_region">Région</label>
+    <select id="modal_region" name="LIBELLE_REGION">
+        <option value="" disabled selected>Choisir une région</option>
+    </select>
+</div>
+
+<div class="modal-row">
+    <label for="modal_district">District</label>
+    <select id="modal_district" name="libelle_district">
+        <option value="" disabled selected>Choisir un district</option>
+    </select>
+</div>
+
+                 <div class="modal-row">
+                     <label for=""></label>
+                 </div>
+                 <div class="modal-row">
+                     <label for=""></label>
+                 </div>
+
+<div class="modal-row">
+    <h4>Ajouter une nouvelle commune</h4>
+    <form id="add_commune_form">
+        <label for="libelle_commune">Libellé</label>
+        <input type="text" id="libelle_commune" name="libelle_commune">
+
+        <label for="maire_commune">Maire</label>
+        <input type="text" id="maire_commune" name="maire_commune">
+
+        <button type="submit">Envoyer</button>
+    </form>
+</div>
+
+
+
+<div class="modal-row">
+    <label for="result_commune">Commune</label>
+    <table id="result_commune" border="1" style="width: 100%; table-layout: auto;">
+    <thead style="display: none;">
+        <tr>
+            <th style="background-color: yellow; width: 15%;">Code</th>
+            <th style="background-color: yellow; width: 35%;">Libellé</th>
+            <th style="background-color: yellow; width: 25%;">Maire</th>
+            <th style="background-color: yellow; width: 25%;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+            <!-- Les lignes seront ajoutées ici via JavaScript -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Charger les régions lors du chargement de la page
+    fetch('/get_regionsCirc')
+        .then(response => response.json())
+        .then(data => {
+            const regionSelect = document.getElementById('modal_region');
+            data.forEach(region => {
+                const option = document.createElement('option');
+                option.value = region.code; // Assurez-vous que c'est le code de la région
+                option.textContent = `${region.code}_${region.libelle}`; // Format code_libelle
+                regionSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Erreur de chargement des régions:', error));
+
+    // Gestion du changement de région
+    document.getElementById('modal_region').addEventListener('change', function() {
+        const regionCode = this.value;
+        document.getElementById('modal_district').disabled = false;
+
+        fetch(`/get_districtsCirc/${regionCode}`)
+            .then(response => response.json())
+            .then(data => {
+                const districtSelect = document.getElementById('modal_district');
+                districtSelect.innerHTML = '<option value="" disabled selected>Choisir un district</option>';
+                data.forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district.code; // Assurez-vous que c'est le code du district
+                    option.textContent = `${district.code}_${district.libelle}`; // Format code_libelle
+                    districtSelect.appendChild(option);
+                });
+
+                // Vider les résultats des communes
+                const resultTableBody = document.getElementById('result_commune').getElementsByTagName('tbody')[0];
+                resultTableBody.innerHTML = '';
+            })
+            .catch(error => console.error('Erreur de chargement des districts:', error));
+    });
+
+    // Gestion du changement de district
+    document.getElementById('modal_district').addEventListener('change', function() {
+        const districtCode = this.value;
+
+        fetch(`/get_communesCirc/${districtCode}`)
+            .then(response => response.json())
+            .then(data => {
+                const resultTableBody = document.getElementById('result_commune').getElementsByTagName('tbody')[0];
+                resultTableBody.innerHTML = ''; // Vider les résultats précédents
+
+                // Afficher l'en-tête du tableau
+                const tableHeader = document.getElementById('result_commune').getElementsByTagName('thead')[0];
+                tableHeader.style.display = 'table-header-group';
+
+                data.forEach(commune => {
+                    const row = document.createElement('tr');
+                    row.style.backgroundColor = 'white';
+                    row.style.color = 'black';
+
+                    const cellCode = document.createElement('td');
+                    cellCode.textContent = commune.code;
+                    cellCode.style.padding = '5px';
+                    cellCode.style.fontWeight = 'bold';
+
+                    const cellLibelle = document.createElement('td');
+                    cellLibelle.textContent = commune.libelle;
+                    cellLibelle.style.padding = '5px';
+                    cellLibelle.style.fontWeight = 'bold';
+
+                    const cellMaire = document.createElement('td');
+                    cellMaire.textContent = commune.maire;
+                    cellMaire.style.padding = '5px';
+                    cellMaire.style.fontWeight = 'bold';
+
+                    const cellActions = document.createElement('td');
+                    cellActions.style.textAlign = 'center';
+
+                    const editButton = document.createElement('button');
+                    editButton.textContent = 'Modifier';
+                    editButton.classList.add('edit-button');
+                    editButton.dataset.code = commune.code;
+                    editButton.onclick = function() {
+                        alert(`Modifier la commune avec le code: ${commune.code}`);
+                    };
+
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = 'Supprimer';
+                    deleteButton.classList.add('delete-button');
+                    deleteButton.dataset.code = commune.code;
+                    deleteButton.onclick = function() {
+                        if (confirm(`Êtes-vous sûr de vouloir supprimer la commune avec le code: ${commune.code}?`)) {
+                            alert(`Commune avec le code: ${commune.code} supprimée.`);
+                        }
+                    };
+
+                    cellActions.appendChild(editButton);
+                    cellActions.appendChild(deleteButton);
+
+                    row.appendChild(cellCode);
+                    row.appendChild(cellLibelle);
+                    row.appendChild(cellMaire);
+                    row.appendChild(cellActions);
+
+                    resultTableBody.appendChild(row);
+                });
+            })
+            .catch(error => console.error('Erreur de chargement des communes:', error));
+    });
+
+    // Gestion de la soumission du formulaire d'ajout de commune
+    document.getElementById('add_commune_form').addEventListener('submit', function(e) {
+        e.preventDefault(); // Empêche le rechargement de la page
+
+        const libelle = document.getElementById('libelle_commune').value;
+        const maire = document.getElementById('maire_commune').value;
+        const districtSelect = document.getElementById('modal_district');
+        const districtCode = districtSelect ? districtSelect.value : null; // Récupération du code du district depuis le menu déroulant
+
+        // Vérifiez que tous les champs nécessaires sont remplis
+        if (!libelle || !maire || !districtCode) {
+            alert('Veuillez remplir tous les champs.');
+            return;
+        }
+
+        // Envoyer les données via POST
+        fetch('/add_commune', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                libelle: libelle,
+                maire: maire,
+                district_code: districtCode // Inclure le district_code
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Réponse après ajout de commune:', data);
+            if (data.error) {
+                alert('Erreur: ' + data.error);
+                return;
+            }
+
+            alert('Commune ajoutée avec succès');
+
+            // Ajouter directement la nouvelle commune au tableau
+            const resultTableBody = document.getElementById('result_commune').getElementsByTagName('tbody')[0];
+            const row = document.createElement('tr');
+
+            const cellCode = document.createElement('td');
+            cellCode.textContent = data.nouveau_code; // Assurez-vous que `nouveau_code` est renvoyé par le serveur
+            cellCode.style.padding = '5px';
+            cellCode.style.fontWeight = 'bold';
+
+            const cellLibelle = document.createElement('td');
+            cellLibelle.textContent = libelle;
+            cellLibelle.style.padding = '5px';
+            cellLibelle.style.fontWeight = 'bold';
+
+            const cellMaire = document.createElement('td');
+            cellMaire.textContent = maire;
+            cellMaire.style.padding = '5px';
+            cellMaire.style.fontWeight = 'bold';
+
+            const cellActions = document.createElement('td');
+            cellActions.style.textAlign = 'center';
+
+            const editButton = document.createElement('button');
+            editButton.textContent = 'Modifier';
+            editButton.classList.add('edit-button');
+            editButton.dataset.code = data.nouveau_code;
+            editButton.onclick = function() {
+                alert(`Modifier la commune avec le code: ${data.nouveau_code}`);
+            };
+
+            const deleteButton = document.createElement('button');
+            deleteButton.textContent = 'Supprimer';
+            deleteButton.classList.add('delete-button');
+            deleteButton.dataset.code = data.nouveau_code;
+            deleteButton.onclick = function() {
+                if (confirm(`Êtes-vous sûr de vouloir supprimer la commune avec le code: ${data.nouveau_code}?`)) {
+                    alert(`Commune avec le code: ${data.nouveau_code} supprimée.`);
+                }
+            };
+
+            cellActions.appendChild(editButton);
+            cellActions.appendChild(deleteButton);
+
+            row.appendChild(cellCode);
+            row.appendChild(cellLibelle);
+            row.appendChild(cellMaire);
+            row.appendChild(cellActions);
+
+            resultTableBody.appendChild(row);
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+        });
+    });
+});
+</script>
+
+
+
+{% endblock %}

@@ -1,0 +1,927 @@
+{% extends "masterapp.jinja2" %}
+
+{% block content %}
+<div class="container">
+    <h2>Saisie d'Électeur</h2>
+
+    {# Messages flash affichés via SweetAlert2 #}
+    {% set success = request.session.pop_flash('success') %}
+    {% set error = request.session.pop_flash('error') %}
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            {% for message in success %}
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Succès',
+                    text: '{{ message }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#28a745'
+                });
+            {% endfor %}
+            {% for message in error %}
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erreur',
+                    text: '{{ message }}',
+                    confirmButtonText: 'OK',
+                    confirmButtonColor: '#dc3545'
+                });
+            {% endfor %}
+        });
+    </script>
+
+
+
+    <form id="electeurForm" method="post" action="{{ request.route_url('saisieE') }}">
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Region, District, Commune, Fokontany, CV, BV, Carnet -->
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="regionSelect">Région</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="regionSelect" name="region" class="form-control" required>
+                            <option value="">Sélectionner une région</option>
+                            {% for region in regions %}
+                                <option value="{{ region.CODE_REGION }}">{{ region.LIBELLE_REGION }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="districtSelect">District</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="districtSelect" name="district" class="form-control" required>
+                        <option value="">Sélectionner un district</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="communeSelect">Commune</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="communeSelect" name="commune" class="form-control" required>
+                        <option value="">Sélectionner une commune</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="fokontanySelect">Fokontany</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="fokontanySelect" name="fokontany" class="form-control" required>
+                        <option value="">Sélectionner un fokontany</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="cvSelect">Centre de Vote (CV)</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="cvSelect" name="cv" class="form-control" required>
+                        <option value="">Sélectionner un CV</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="bvSelect">Bureau de Vote (BV)</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="bvSelect" name="bv" class="form-control" required>
+                        <option value="">Sélectionner un BV</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="carnetSelect">Numéro Carnet</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="carnetSelect" name="carnet" class="form-control" required>
+                        <option value="">Sélectionner un carnet</option>
+                    </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label for="numeroLigneInput">Numéro ligne</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <input type="text" id="numeroLigneInput" name="numero_ligne" class="form-control" pattern="\d+" required title="Veuillez entrer uniquement des chiffres.">
+                            </div>
+                            <div class="col-sm-3 text-center">
+                                <label for="compteurInput" style="display: block;">Compteur</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <input type="text" id="decompteInput" name="decompte" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-sm-3">
+                                <input type="text" id="compteurInput" name="compteur" class="form-control" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="nomElect">Nom de l'électeur</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="nomElect" name="nomelect" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="prenomElect">Prénom de l'électeur</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="prenomElect" name="prenomelect" class="form-control" oninput="capitalizeWords(this)">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="dateNaiss">Date de naissance</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="date" id="dateNaiss" name="date_naissance" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="neversElect">Né(e) vers</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="neversElect" name="nevers" class="form-control">
+                            {% for year in years %}
+                                <option value="{{ year }}">{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="lieuNaiss">Lieu de naissance</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="lieuNaiss" name="lieu_naissance" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="sexeElect">Sexe</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="sexeElect" name="sexe" class="form-control" required>
+                            <option value="Masculin">Masculin</option>
+                            <option value="Feminin">Féminin</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+
+                <!-- Cases à cocher pour Nom du père -->
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="nomPereElect">Nom du père</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="nomPereElect" name="nom_pere" class="form-control">
+                    </div>
+                    <div class="col-sm-2">
+                        <label><input type="checkbox" id="feuPere" name="nom_pere" value="Feu"> Feu</label>
+                        <label><input type="checkbox" id="piPere" name="nom_pere" value="PI"> PI</label>
+                    </div>
+                </div>
+
+                <!-- Cases à cocher pour Nom de la mère -->
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="nomMereElect">Nom de la mère</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="nomMereElect" name="nom_mere" class="form-control">
+                    </div>
+                    <div class="col-sm-2">
+                        <label><input type="checkbox" id="feueMere" name="nom_mere" value="Feue"> Feue</label>
+                        <label><input type="checkbox" id="miMere" name="nom_mere" value="MI"> MI</label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="cinElect">CIN de l'électeur</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="cinElect" name="cin" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="numSerieCinPart1">Numéro de série CIN</label>
+                    </div>
+                    <div class="col-sm-6">
+                         <div class="input-group">
+                            <input type="text" id="numSerieCinPart1" name="num_serie_cin_part1" class="form-control">
+                            <span class="input-group-addon" style="margin: 0 10px;">/</span>
+                            <input type="text" id="numSerieCinPart2" name="num_serie_cin_part2" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="dateDeliv">Date de délivrance du CIN</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="date" id="dateDeliv" name="date_delivrance" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="lieuDeliv">Lieu de délivrance du CIN</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="lieuDeliv" name="lieu_delivrance" class="form-control" >
+                    </div>
+                </div>
+
+                <!-- Profession avec case à cocher -->
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="professionElect">Profession</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="professionElect" name="profession" class="form-control">
+                        <!-- Champ caché pour envoyer la valeur quand le champ est désactivé -->
+                        <input type="hidden" id="hiddenProfession" name="profession" value="">
+                    </div>
+                    <div class="col-sm-2">
+                        <label>
+                            <input type="checkbox" id="professionSans" name="sans_profession" value="Chômeur"> Sans profession
+                        </label>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="adresseElect">Adresse</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" id="adresseElect" name="adresse" class="form-control" >
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="dRecensement">Date du recensement</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="date" id="dRecensement" name="date_recensement" class="form-control">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="Observation">Observation</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <select id="Observation" name="Observation" class="form-control" required>
+                            <option value="Nouveau titulaire CNI">Nouveau titulaire CNI</option>
+                            <option value="Nouveau recensement">Nouveau recensement électeur</option>
+                            <option value="JSAN/CNI">JSAN/CNI</option>
+                            <option value="Omis">Omis</option>
+                            <option value="Ordonnance du Tribunal">Ordonnance du Tribunal</option>
+                            <option value="Détenu">Détenu</option>
+                            <option value="Réclamation">Réclamation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <input type="hidden" id="idf_DocReference" name="idf_DocReference">
+
+                <button id="enregistrerBtn" type="submit" class="btn btn-success mt-3">Valider</button>
+            </div>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>CIN</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Né(e) vers</th>
+                <th>Nom du Père</th>
+                <th>Nom de la Mère</th>
+                <th>Code Bv</th>
+            </tr>
+        </thead>
+        <tbody id="resultatsElecteurs">
+            <tr>
+                <td colspan="4">Veuillez entrer des critères de recherche...</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const regionSelect = document.getElementById('regionSelect');
+        const districtSelect = document.getElementById('districtSelect');
+        const communeSelect = document.getElementById('communeSelect');
+        const fokontanySelect = document.getElementById('fokontanySelect');
+        const cvSelect = document.getElementById('cvSelect');
+        const bvSelect = document.getElementById('bvSelect');
+        const carnetSelect = document.getElementById('carnetSelect');
+        const submitButton = document.querySelector('button[type="submit"]');
+
+        const nomElect = document.getElementById('nomElect');
+        const prenomField = document.getElementById('prenomElect');
+        const sexeElect = document.getElementById('sexeElect');
+        const pereCheckboxes = document.querySelectorAll('input[name="nom_pere"]');
+        const nomPereInput = document.getElementById('nomPereElect');
+        const mereCheckboxes = document.querySelectorAll('input[name="nom_mere"]');
+        const nomMereElect = document.getElementById('nomMereElect');
+        const adresseElect = document.getElementById('adresseElect');
+        const professionElect = document.getElementById('professionElect');
+        const sansProfessionCheckbox = document.getElementById('professionSans');
+        const hiddenProfession = document.getElementById('hiddenProfession');
+        const cinElect = document.getElementById('cinElect');
+        const numSerieCinPart1 = document.getElementById('numSerieCinPart1');
+        const numSerieCinPart2 = document.getElementById('numSerieCinPart2');
+        const dateNaissInput = document.getElementById('dateNaiss');
+        const neversElectInput = document.getElementById('neversElect');
+
+        // Sélectionner les champs pour NOM, Lieu de naissance, Lieu de délivrance, Profession, et Adresse
+        const fieldsToValidate = ['nomElect', 'lieuNaiss', 'lieuDeliv', 'professionElect', 'adresseElect'];
+
+        const form = document.getElementById('electeurForm');
+
+        // Fetch regions on page load
+        fetchRegions();
+
+        // Fonction de filtrage AJAX
+        function filtrerElecteurs() {
+            const formData = new FormData();
+            formData.append('nomelect', nomElect.value.trim());
+            formData.append('prenomelect', prenomField.value.trim());
+            formData.append('date_naissance', dateNaissInput.value.trim());
+            formData.append('nevers', neversElectInput.value.trim());
+
+            fetch("{{ request.route_url('filtrer_electeurs') }}", {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => afficherResultats(data.resultats))
+            .catch(error => console.error('Erreur:', error));
+        }
+
+        // Fonction d'affichage des résultats
+        function afficherResultats(resultats) {
+            const tableau = document.getElementById('resultatsElecteurs');
+            tableau.innerHTML = ''; // Réinitialiser le tableau
+
+            if (resultats.length === 0) {
+                tableau.innerHTML = '<tr><td colspan="4">Aucun électeur trouvé.</td></tr>';
+            } else {
+                resultats.forEach(electeur => {
+                    tableau.innerHTML += `
+                        <tr>
+                            <td>${electeur.cinelect}</td>
+                            <td>${electeur.nomelect}</td>
+                            <td>${electeur.prenomelect}</td>
+                            <td>${electeur.date_naissance}</td>
+                            <td>${electeur.nevers}</td>
+                            <td>${electeur.nom_pere}</td>
+                            <td>${electeur.nom_mere}</td>
+                            <td>${electeur.code_bv}</td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function validateAndTransform(input) {
+            // Convertir la valeur saisie en majuscule
+            let transformedValue = input.value.toUpperCase();
+
+            // Autoriser uniquement les lettres, chiffres, espaces, ainsi que les symboles - / '
+            const validCharacters = /^[A-Z0-9'\/\- ]*$/;
+
+            // Supprimer tout caractère non valide
+            transformedValue = transformedValue.replace(/[^A-Z0-9'\/\- ]/g, '');
+
+            // Remettre la valeur modifiée dans le champ
+            input.value = transformedValue;
+        }
+
+        // Appliquer la validation sur chaque champ au moment de la saisie
+        fieldsToValidate.forEach(function(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', function() {
+                    validateAndTransform(field);
+                });
+            }
+        });
+
+        function capitalizeFirstLetters(input) {
+            // Convertir tout en minuscules d'abord, puis mettre en majuscule la première lettre de chaque mot
+            let transformedValue = input.value.toLowerCase().replace(/\b\w/g, function(char) {
+                return char.toUpperCase();
+            });
+
+            // Autoriser uniquement les lettres, chiffres, espaces, ainsi que les symboles - / '
+            transformedValue = transformedValue.replace(/[^A-Za-z0-9'\/\- ]/g, '');
+
+            // Remettre la valeur modifiée dans le champ
+            input.value = transformedValue;
+        }
+
+        function formatNom(input) {
+            // Conserver la valeur initiale avant traitement
+            let inputValue = input.value.trim();
+
+            // Autoriser uniquement les lettres, chiffres, espaces, ainsi que les symboles - / '
+            inputValue = inputValue.replace(/[^A-Za-z0-9'\/\- ]/g, '');
+
+            // Séparer les mots par espace
+            let words = inputValue.split(' ');
+
+            // Si des mots existent, traiter le NOM et les PRÉNOMS
+            if (words.length > 0) {
+                // Le premier mot est considéré comme le NOM, en majuscules
+                words[0] = words[0].toUpperCase();
+
+                // Les mots suivants sont considérés comme des PRÉNOMS (Première lettre en majuscule, autres lettres en minuscule)
+                for (let i = 1; i < words.length; i++) {
+                    if (words[i]) { // Assurez-vous que ce mot n'est pas vide
+                        words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1).toLowerCase();
+                    }
+                }
+            }
+
+            // Reformater les mots avec les règles établies
+            inputValue = words.join(' ');
+
+            // Mettre la valeur transformée dans le champ
+            input.value = inputValue;
+        }
+
+        nomElect.addEventListener('input', function() {
+            filtrerElecteurs();
+        });
+
+        if (prenomField) {
+            prenomField.addEventListener('input', function() {
+                capitalizeFirstLetters(prenomField);
+                filtrerElecteurs();
+            });
+        }
+
+        if (nomPereInput) {
+            nomPereInput.addEventListener('blur', function() {
+                formatNom(nomPereInput);
+            });
+        }
+
+        if (nomMereElect) {
+            nomMereElect.addEventListener('blur', function() {
+                formatNom(nomMereElect);
+            });
+        }
+
+        function validateCin(input) {
+            let value = input.value;
+
+            // Supprimez tout ce qui n'est pas un chiffre
+            value = value.replace(/[^0-9]/g, '');
+
+            // Limitez la saisie à 12 caractères
+            if (value.length > 12) {
+                value = value.slice(0, 12);
+            }
+
+            // Vérifiez si la première lettre est valide (1, 2, 3, 4, 5 ou 7)
+            const firstCharValid = /^[1-5|7]/.test(value);
+
+            // Vérifiez s'il y a une succession de 12 chiffres identiques
+            const sameDigits = /^(.)\1{11}$/.test(value);
+
+            // Vérifiez si le 6ème caractère correspond au sexe sélectionné
+            const sexe = document.getElementById('sexeElect').value;
+            let sexeValid = true; // Par défaut, on suppose que c'est valide
+            if (value.length >= 6) {
+                if (sexe === 'Masculin' && value[5] !== '1') {
+                    sexeValid = false;
+                } else if (sexe === 'Feminin' && value[5] !== '2') {
+                    sexeValid = false;
+                }
+            }
+
+            // Vérifiez toutes les conditions
+            if (!firstCharValid || sameDigits || !sexeValid) {
+                let errorMessage = 'Le CIN doit commencer par 1, 2, 3, 4, 5 ou 7 et ne peut pas contenir 12 chiffres identiques.';
+                if (!sexeValid) {
+                    errorMessage = `Pour le sexe sélectionné (${sexe}), le 6ème caractère du CIN doit être ${sexe === 'Masculin' ? '1' : '2'}.`;
+                }
+                input.setCustomValidity(errorMessage);
+                input.reportValidity();
+            } else {
+                input.setCustomValidity(''); // Réinitialisez l'erreur si tout va bien
+            }
+
+            // Mettez à jour la valeur de l'entrée avec le texte nettoyé
+            input.value = value;
+        }
+
+        // Appliquer la fonction sur l'élément cinElect
+        document.getElementById('cinElect').addEventListener('input', function() {
+            validateCin(this);
+        });
+
+        // Ré-appliquer la validation lorsque le sexe est changé
+        document.getElementById('sexeElect').addEventListener('change', function() {
+            // Valider de nouveau le champ CIN lorsque le sexe change
+            const cinInput = document.getElementById('cinElect');
+            validateCin(cinInput);
+        });
+
+        // Fonction pour valider la première partie (5 chiffres)
+        numSerieCinPart1.addEventListener('input', function() {
+            let value = this.value;
+
+            // Supprimer tout caractère non numérique
+            value = value.replace(/[^0-9]/g, '');
+
+            // Limiter à 5 chiffres
+            if (value.length > 5) {
+                value = value.slice(0, 5);
+            }
+
+            // Remettre la valeur filtrée dans l'input
+            this.value = value;
+        });
+
+        // Fonction pour valider la deuxième partie (2 chiffres + 2 lettres)
+        numSerieCinPart2.addEventListener('input', function() {
+            let value = this.value;
+
+            // Supprimer tout caractère non alphanumérique
+            value = value.replace(/[^0-9a-zA-Z]/g, '');
+
+            // Limiter à 2 chiffres et 2 lettres
+            const digits = value.slice(0, 2);  // Extraire les 2 premiers caractères (chiffres)
+            const letters = value.slice(2).toUpperCase().replace(/[^A-Z]/g, '');  // Les lettres en majuscules
+
+            // Limiter à 2 chiffres et 2 lettres maximum
+            this.value = digits + letters.slice(0, 2);
+        });
+
+        document.getElementById('numeroLigneInput').addEventListener('input', function (event) {
+            // Supprime tout caractère non numérique
+            this.value = this.value.replace(/[^0-9]/g, '');
+
+            // Vérifie si la valeur dépasse 50
+            if (parseInt(this.value, 10) > 50) {
+                this.value = '50'; // Limite la valeur à 50
+            }
+        });
+
+        dateNaissInput.addEventListener('input', function() {
+            if (this.value) {
+                neversElectInput.value = ''; // Réinitialiser le champ "Né(e) vers"
+                neversElectInput.disabled = true; // Désactiver le champ "Né(e) vers"
+                filtrerElecteurs();
+            } else {
+                neversElectInput.disabled = false; // Réactiver si aucune date n'est saisie
+            }
+        });
+
+        neversElectInput.addEventListener('change', function() {
+            if (this.value) {
+                dateNaissInput.value = ''; // Réinitialiser la date de naissance
+                dateNaissInput.disabled = true; // Désactiver le champ "Date de naissance"
+                filtrerElecteurs();
+            } else {
+                dateNaissInput.disabled = false; // Réactiver si aucune année n'est sélectionnée
+            }
+        });
+
+        // Event listeners for cascading dropdowns
+        regionSelect.addEventListener('change', function() {
+            fetchDistricts(this.value);
+            clearSelect(communeSelect);
+            clearSelect(fokontanySelect);
+            clearSelect(cvSelect);
+            clearSelect(bvSelect);
+            clearSelect(carnetSelect);
+            document.getElementById('compteurInput').value = ''; // Réinitialiser le compteur
+        });
+
+        districtSelect.addEventListener('change', function() {
+            fetchCommunes(this.value);
+            clearSelect(fokontanySelect);
+            clearSelect(cvSelect);
+            clearSelect(bvSelect);
+            clearSelect(carnetSelect);
+            document.getElementById('compteurInput').value = ''; // Réinitialiser le compteur
+        });
+
+        communeSelect.addEventListener('change', function() {
+            fetchFokontany(this.value);
+            clearSelect(cvSelect);
+            clearSelect(bvSelect);
+            clearSelect(carnetSelect);
+            document.getElementById('compteurInput').value = ''; // Réinitialiser le compteur
+        });
+
+        fokontanySelect.addEventListener('change', function() {
+            const fokontanyValue = this.value;
+            if (fokontanyValue) {
+                fetchCVs(fokontanyValue);
+                fetchCarnets(fokontanyValue);
+                clearSelect(bvSelect);
+            } else {
+                clearSelect(cvSelect);
+                clearSelect(carnetSelect);
+            }
+            document.getElementById('compteurInput').value = ''; // Réinitialiser le compteur
+        });
+
+        carnetSelect.addEventListener('change', function() {
+            const idfDocReference = this.value;
+            if (idfDocReference) {
+                fetchCompteur(idfDocReference);  // Fetch and display the compteur and decompte values
+                document.getElementById('idf_DocReference').value = idfDocReference;
+            } else {
+                document.getElementById('compteurInput').value = '';  // Clear compteur field
+                document.getElementById('decompteInput').value = '';  // Clear decompte field
+            }
+        });
+
+        cvSelect.addEventListener('change', function() {
+            fetchBVs(this.value);
+        });
+
+        pereCheckboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                if (checkbox.checked) {
+                    nomPereInput.value = checkbox.value; // Change la valeur à envoyer
+                    nomPereInput.disabled = true; // Désactive le champ
+                    pereCheckboxes.forEach(cb => {
+                        if (cb !== checkbox) cb.checked = false; // Désélectionne les autres cases
+                    });
+                } else {
+                    nomPereInput.disabled = false; // Réactive le champ si aucune case n'est cochée
+
+                }
+            });
+        });
+
+
+        mereCheckboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                if (checkbox.checked) {
+                    nomMereElect.value = checkbox.value; // Change la valeur à envoyer
+                    nomMereElect.disabled = true; // Désactive le champ
+                    mereCheckboxes.forEach(cb => {
+                        if (cb !== checkbox) cb.checked = false; // Désélectionne les autres cases
+                    });
+                } else {
+                    nomMereElect.disabled = false; // Réactive le champ si aucune case n'est cochée
+                    //nomMereElect.value = '';  Réinitialise la valeur
+                }
+            });
+        });
+
+        sansProfessionCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                professionElect.value = this.value;  // Met "Chômeur" dans le champ visible
+                hiddenProfession.value = this.value; // Met "Chômeur" dans le champ caché
+                professionElect.disabled = true;     // Désactive le champ profession
+            } else {
+                professionElect.disabled = false;    // Réactive le champ profession
+                professionElect.value = '';          // Vide le champ profession
+                hiddenProfession.value = '';         // Vide le champ caché
+            }
+        });
+
+        submitButton.addEventListener('click', function(event) {
+            if (!validateForm()) {
+                event.preventDefault();
+                alert('Veuillez remplir tous les champs obligatoires et sélectionner un fokontany.');
+            } else {
+                print("Données du formulaire:", request.POST)
+            }
+        });
+
+        function validateForm() {
+            // Vérifier si un fokontany est sélectionné
+            if (fokontanySelect.value === "") {
+                return false;
+            }
+
+            // Vérifier si les champs obligatoires sont remplis
+            if (nomElect.value.trim() === "" || sexeElect.value.trim() === "" ||
+                nomMereElect.value.trim() === "" || adresseElect.value.trim() === "" ||
+                professionElect.value.trim() === "" || cinElect.value.trim() === "") {
+                return false;
+            }
+
+            return true;
+        }
+
+        // Fetch regions on page load
+        async function fetchRegions() {
+            const response = await fetch('/api/regions');
+            const regions = await response.json();
+            populateSelect(regionSelect, regions, 'CODE_REGION', 'LIBELLE_REGION');
+        }
+
+        // Fetch Districts by Region
+        async function fetchDistricts(regionCode) {
+            if (!regionCode) return;
+            const response = await fetch(`/api/districts?region=${regionCode}`);
+            const districts = await response.json();
+            populateSelect(districtSelect, districts, 'code_district', 'libelle_district');
+        }
+
+        // Fetch Communes by District
+        async function fetchCommunes(districtCode) {
+            if (!districtCode) return;
+            const response = await fetch(`/api/communes?district=${districtCode}`);
+            const communes = await response.json();
+            populateSelect(communeSelect, communes, 'CODE_COMMUNE', 'LIBELLE_COMMUNE');
+        }
+
+        // Fetch Fokontany by Commune
+        async function fetchFokontany(communeCode) {
+            if (!communeCode) return;
+            const response = await fetch(`/api/fokontany?commune=${communeCode}`);
+            const fokontany = await response.json();
+            populateSelect(fokontanySelect, fokontany, 'CODE_FOKONTANY', 'LIBELLE_FOKONTANY');
+        }
+
+        // Fetch CVs by Fokontany
+        async function fetchCVs(fokontanyCode) {
+            if (!fokontanyCode) return;
+            const response = await fetch(`/api/cvs?fokontany=${fokontanyCode}`);
+            const cvs = await response.json();
+            populateSelect(cvSelect, cvs, 'CODE_CV', 'LIBELLE_CV');
+        }
+
+        // Fetch BVs by CV
+        async function fetchBVs(cvCode) {
+            if (!cvCode) return;
+            const response = await fetch(`/api/bvs?cv=${cvCode}`);
+            const bvs = await response.json();
+            populateSelect(bvSelect, bvs, 'CODE_BV', 'LIBELLE_BV');
+        }
+
+        // Fetch Carnets by Fokontany
+        async function fetchCarnets(fokontanyCode) {
+            if (!fokontanyCode) return;
+            const response = await fetch(`/api/carnets_retournes?fokontany=${fokontanyCode}`);
+            const carnets = await response.json();
+            populateCarnetSelect(carnetSelect, carnets, 'IDFDOCREFERENCE', 'NUMDOCREFERENCE', 'DATEDOCREFERENCE');
+        }
+
+        // Fonction pour récupérer le compteur lié à l'IDFDOCREFERENCE
+        async function fetchCompteur(idfDocReference) {
+            if (!idfDocReference) return;
+
+            const response = await fetch(`/api/compteur?docReference=${idfDocReference}`);
+            const compteurData = await response.json();
+
+            if (compteurData && compteurData.COMPTEUR) {
+                // Pre-fill the compteur field
+                document.getElementById('compteurInput').value = compteurData.COMPTEUR;
+
+                // Pre-fill the decompte field with the computed value
+                if (compteurData.DECOMPTE !== null) {
+                    document.getElementById('decompteInput').value = compteurData.DECOMPTE;
+                } else {
+                    document.getElementById('decompteInput').value = '';  // If no decompte found
+                }
+            } else {
+                document.getElementById('compteurInput').value = '';  // Clear compteur field
+                document.getElementById('decompteInput').value = '';  // Clear decompte field
+            }
+        }
+
+        // Populate a select element with items
+        function populateSelect(selectElement, items, valueKey, labelKey) {
+            selectElement.innerHTML = `<option value="">Sélectionner</option>`;
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item[valueKey];
+                option.text = `${item[valueKey]} ${item[labelKey]}`;
+                selectElement.appendChild(option);
+            });
+        }
+
+        // Fonction spécifique pour le spinner des carnets
+        function populateCarnetSelect(selectElement, items) {
+            selectElement.innerHTML = `<option value="">Sélectionner un carnet</option>`;
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item['IDFDOCREFERENCE'];
+
+                let formattedText = item['NUMDOCREFERENCE'];
+
+                if (item['DATEDOCREFERENCE']) {
+                    // Si la date est présente, l'ajouter au texte
+                    formattedText += ` du ${item['DATEDOCREFERENCE']}`;
+                }
+
+                option.text = formattedText;
+                selectElement.appendChild(option);
+            });
+        }
+
+        // Clear a select element
+        function clearSelect(selectElement) {
+            selectElement.innerHTML = `<option value="">Sélectionner</option>`;
+        }
+
+        async function verifierElecteur() {
+            const nomelect = document.getElementById('nomElect').value;
+            const prenomelect = document.getElementById('prenomElect').value;
+            const date_naissance = document.getElementById('dateNaiss').value;
+            const nevers = document.getElementById('neversElect').value;
+            const code_bv = document.getElementById('bvSelect').value;
+
+            // Vérifiez si tous les champs requis sont remplis pour effectuer la vérification
+            if (!nomelect || !prenomelect || (!date_naissance && !nevers) || !code_bv) {
+                document.getElementById('enregistrerBtn').disabled = true;
+                return;
+            }
+
+            // Envoyer la requête pour vérifier si un électeur existe
+            const response = await fetch('/api/verifier_electeur', {
+                method: 'POST',
+                body: new URLSearchParams({
+                    'nomelect': nomelect,
+                    'prenomelect': prenomelect,
+                    'date_naissance': date_naissance,
+                    'nevers': nevers,
+                    'bv': code_bv
+                })
+            });
+
+            const data = await response.json();
+
+            // Si un électeur existe avec ces informations, désactiver le bouton
+            if (data.existe) {
+                alert('Un électeur avec les mêmes informations existe déjà. Veuillez vérifier.');
+                document.getElementById('enregistrerBtn').disabled = true;
+            } else {
+                // Si le prénom est différent ou si aucun électeur ne correspond, activer le bouton
+                document.getElementById('enregistrerBtn').disabled = false;
+            }
+        }
+
+        document.getElementById('electeurForm').addEventListener('input', verifierElecteur);
+
+    });
+</script>
+{% endblock %}

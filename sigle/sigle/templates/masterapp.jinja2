@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+
+    <title></title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{{request.static_url('sigle:static/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{{request.static_url('sigle:static/assets/css/fontawesome.css')}}">
+    <link rel="stylesheet" href="{{request.static_url('sigle:static/assets/css/templatemo-574-mexant.css')}}">
+
+
+
+
+  </head>
+
+<body>
+
+
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+      <div class="container">
+          <div class="row">
+		    <div class="col-12">
+
+			  <h5 style="color:#fff"> SYSTEME INFORMATISE DE GESTION DE LA LISTE ELECTORALE</h5>
+
+
+			   </div>
+              <div class="col-12">
+
+
+                  <nav class="main-nav">
+
+
+                 <a href="index.html" class="logo">
+                          <img src="{{request.static_url('sigle:static/assets/images/logo.jpg')}}" alt="">
+                 </a>
+                    <ul class="nav">
+
+
+							     {% if  request.session['tuser'] == 2 or request.session['tuser'] == 3 %}
+								   <li class="has-sub">
+								  <a href="javascript:void(0)">Carnets</a>
+								  <ul class="sub-menu">
+									<li><a href="#" target="_blank">Export Carnet électeurs non validés</a></li>
+								  </ul>
+								  </li>
+							     {% endif %}
+
+                                 {% if request.session['tuser'] == 2 %}
+										<li class="has-sub">
+										  <a href="javascript:void(0)">Carnets</a>
+										  <ul class="sub-menu">
+											<li><a href="#" target="_blank">Export Carnet électeurs non validés</a></li>
+											<li><a href="#">Modification numéro  carnet</a></li>
+										  </ul>
+										</li>
+								    	<li class="has-sub">
+										<a href="javascript:void(0)">Saisie</a>
+										<ul class="sub-menu">
+											<li><a href="#">1ère Saisie</a></li>
+											<li><a href="#">2ème Saisie</a></li>
+										</ul>
+										</li>
+										<li class="has-sub">
+										<a href="javascript:void(0)">Consultation Electeur</a>
+										<ul class="sub-menu">
+
+											<li><a href="#">Electeur radié</a></li>
+											<li><a href="{{ request.route_url('traiteDoublon') }}">Traitement des doublons</a></li>
+											<li><a href="{{ request.route_url('anomalie') }}">Anomalie électeur</a></li>
+											<li><a href="{{ request.route_url('vraieanomalie') }}">Vraie anomalie électeur</a></li>
+											<li><a href="{{ request.route_url('anomalie') }}">Consultation doublon électeu</a></li>
+										</ul>
+										</li>
+										<li class="has-sub">
+										  <a href="javascript:void(0)">Contrôle</a>
+										<ul class="sub-menu">
+											<li><a href="#"> 1ère saisie/OS</a></li>
+											<li><a href="#"> 2ème saisie/OS</a></li>
+											<li><a href="#">Activation 2ème saisie</a></li>
+											<li><a href="#">Validation de saisie</a></li>
+											<li><a href="#">Contrôle Qualité</a></li>
+										  </ul>
+										</li>
+
+                                 {% endif %}
+
+                                 {% if request.session['tuser'] == 1 %}
+										<li class="has-sub">
+										<a href="javascript:void(0)">Circonscription</a>
+										<ul class="sub-menu">
+											<li><a href="{{ request.route_url('update_commune') }}">Mise à jour Commune</a></li>
+											<li><a href="/vfokontany">Mise à jour Fokontany</a></li>
+											<li><a href="/vcv">Mise à jour CV</a></li>
+											<li><a href="/vbv">Mise à jour BV</a></li>
+										</ul>
+										</li>
+
+
+										 <li class="has-sub">
+                                        <a href="javascript:void(0)">Carnets</a>
+                                        <ul class="sub-menu">
+                                            <li><a href="{{request.route_url('gestion_carnet')}}">Gestion de carnets </a></li>
+                                            <li><a href="{{ request.route_url('saisieE') }}">Electeurs par carnet/1er saisie</a></li>
+                                            <li><a href="{{ request.route_url('saisieE2') }}">Electeurs par carnet/2ème saisie</a></li>
+                                            <li><a href="#" target="_blank">Export Carnet électeurs non validés</a></li>
+                                            <li><a href="#">Modification numéro  carnet</a></li>
+                                        </ul>
+                                        </li>
+
+
+										<li class="has-sub">
+										  <a href="javascript:void(0)">Saisie</a>
+										  <ul class="sub-menu">
+											<li><a href="#">Saisie anomalie</a></li>
+											<li><a href="#">Activation 2ème saisie</a></li>
+											<li><a href="{{ request.route_url('add_user') }}">Utilisateur</a></li>
+										  </ul>
+										</li>
+										<li class="has-sub">
+										  <a href="javascript:void(0)">Contrôle</a>
+										  <ul class="sub-menu">
+											<li><a href="#">Contrôle Qualité</a></li>
+											<li><a href="#">Nombre 1ère saisie/OS</a></li>
+											<li><a href="#">Nombre 2ème saisie/OS</a></li>
+										  </ul>
+										</li>
+										<li class="has-sub">
+										  <a href="javascript:void(0)">Consultation Electeur</a>
+										  <ul class="sub-menu">
+											<li><a href="{{request.route_url('consultationElec')}}">Consultation électeur</a></li>
+											<li><a href="{{request.route_url('consultationRadier')}}">Electeur radié</a></li>
+											<li><a href="{{ request.route_url('traiteDoublon') }}">Traitement des doublons</a></li>
+											<li><a href="{{ request.route_url('anomalie') }}">Anomalie électeur</a></li>
+											<li><a href="{{ request.route_url('vraieanomalie') }}">Vraie anomalie électeur</a></li>
+
+										  </ul>
+										</li>
+
+                                  {% endif %}
+										<li><a href="#" style="color:green;font-size:8px;font-weight:bold;">Bienvenue: {{ request.session['nom'] }} {{ request.session['prenom'] }}</a></li>
+										<li><a style="color:red;font-size:8px;font-weight:bold;" href="{{ request.route_url('logout') }}">Déconnexion</a></li>
+
+
+
+                      </ul>
+
+
+
+                      <!-- ***** Menu End ***** -->
+					       <!-- ***** Logo Start ***** -->
+
+                      <!-- ***** Logo End ***** -->
+                  </nav>
+              </div>
+          </div>
+      </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <div class="page-heading">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="header-text">
+            <h2 style="color:transparent"> Us</h2>
+            <div class="div-dec"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ***** Main Banner Area End ***** -->
+
+
+
+  <section class="contact-us-form">
+    <div class="container">
+      <div class="row">
+
+         {% block content %}
+            {% endblock content %}
+      </div>
+    </div>
+  </section>
+
+  <section class="partners">
+    <div class="container">
+      <div class="row">
+
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <p>Copyright © 2024 Ceni- Madagascar
+
+         </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="{{request.static_url('sigle:static/vendor/jquery/jquery.min.js')}}"></script>
+    <script src="{{request.static_url('sigle:static/assets/js/isotope.min.js')}}"></script>
+    <script src="{{request.static_url('sigle:static/assets/js/tabs.js')}}"></script>
+    <script src="{{request.static_url('sigle:static/assets/js/swiper.js')}}"></script>
+    <script src="{{request.static_url('sigle:static/assets/js/custom.js')}}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>

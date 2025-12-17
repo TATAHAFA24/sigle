@@ -1,0 +1,1502 @@
+{% extends "masterapp.jinja2" %}
+
+{% block content %}
+<h1>Consultation des électeurs</h1>
+
+<div class="container">
+    <div class="selectors">
+        <div class="modal-row">
+            <label for="modal_region">Région</label>
+            <select id="modal_region" name="LIBELLE_REGION">
+                <option value="" disabled selected></option>
+            </select>
+        </div>
+
+        <div class="modal-row">
+            <label for="modal_district">District</label>
+            <select id="modal_district" name="LIBELLE_DISTRICT" disabled>
+                <option value="" disabled selected></option>
+            </select>
+        </div>
+
+        <div class="modal-row">
+            <label for="modal_commune">Commune</label>
+            <select id="modal_commune" name="LIBELLE_COMMUNE" disabled>
+                <option value="" disabled selected></option>
+            </select>
+        </div>
+
+        <div class="modal-row">
+            <label for="modal_fokontany">Fokontany</label>
+            <select id="modal_fokontany" name="LIBELLE_FOKONTANY" disabled>
+                <option value="" disabled selected></option>
+            </select>
+        </div>
+    </div>
+
+    <div id="search-form" class="search-form">
+        <form id="search-form-content">
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" class="search-input" oninput="this.value = this.value.toUpperCase()"><br>
+
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" class="search-input" oninput="capitalizePrenom(this)"><br>
+
+            <label for="cin">CIN :</label>
+            <input type="text" id="cin" name="cin" class="search-input" pattern="[123457][0-9]{11}" title="Le CIN doit contenir 12 chiffres" required><br>
+
+            <label for="numero_feuillet">Numéro de Feuillet :</label>
+            <input type="number" id="numero_feuillet" name="numero_feuillet" class="search-input"><br>
+
+            <label for="adresse">Adresse :</label>
+            <input type="text" id="adresse" name="adresse" class="search-input"><br>
+
+            <label for="num_carnet_radiation">Numéro Carnet de Radiation :</label>
+            <input type="text" id="num_carnet_radiation" name="num_carnet_radiation" class="search-input"><br>
+
+            <button type="button" id="search_button" class="search-button">Rechercher</button>
+        </form>
+    </div>
+</div>
+
+ <!-- Modale pour le détail-->
+    <div>
+    <div id="myModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">&times;</button>
+            <h2 class="header-title">RENSEIGNEMENTS ÉLECTEUR</h2>
+            <form id="modal-form">
+                <!-- Section gauche du formulaire de la modale -->
+                <div class="modal-left-group">
+                    <div class="modal-row">
+                        <label for="modal_num_ligne">Numéro de ligne:</label>
+                        <input type="text" id="modal_num_ligne" name="NUM_LIGNE" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_nomelect">Nom:</label>
+                        <input type="text" id="modal_nomelect" name="NOMELECT" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_prenomelect">Prénom:</label>
+                        <input type="text" id="modal_prenomelect" name="PRENOMELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_datenaiss">Date de Naissance:</label>
+                        <input type="text" id="modal_datenaiss" name="DATENAISS" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_nevers">Né(e) vers:</label>
+                        <input type="text" id="modal_nevers" name="NEVERS" readonly>
+                    </div>
+
+                      <div class="modal-row">
+                        <label for="modal_lieunaiss">Lieu de Naissance:</label>
+                        <input type="text" id="modal_lieunaiss" name="LIEUNAISS" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_sexe">Sexe:</label>
+                        <input type="text" id="modal_sexe" name="SEXE" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_pere">Père:</label>
+                        <input type="text" id="modal_pere" name="NOMPEREELECT" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_nom_mere_elect">Mère:</label>
+                        <input type="text" id="modal_nom_mere_elect" name="NOMMEREELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_nom_adresse">Adresse:</label>
+                        <input type="text" id="modal_nom_adresse" name="ADRESSE" readonly>
+                    </div>
+
+
+                    <div class="modal-row">
+                        <label for="modal_cinelect">CNI:</label>
+                        <input type="text" id="modal_cinelect" name="CINELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_datedeliv">Date de délivrance CIN:</label>
+                        <input type="text" id="modal_datedeliv" name="DATEDELIV" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_lieudeliv">Lieu de Délivrance CIN:</label>
+                        <input type="text" id="modal_lieudeliv" name="LIEUDELIV" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_num_serie_cin">Numéro Série CNI:</label>
+                        <input type="text" id="modal_num_serie_cin" name="NUM_SERIE_CIN" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_date_recensement">Date de recensement:</label>
+                        <input type="text" id="modal_date_recensement" name="DRECENSEMENT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_observations">Observations:</label>
+                        <input type="text" id="modal_observations" name="OBSERVATION" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_num_feuillet">Numéro Feuillet:</label>
+                        <input type="text" id="modal_num_feuillet" name="NUM_FEUILLET" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_idfelect">ID:</label>
+                        <input type="text" id="modal_idfelect" name="IDFELECT" readonly>
+                    </div>
+
+                    <!-- Boutons d'action dans la modale -->
+                    <div>
+                     <button type="button" class="modal-button cancel-button" onclick="closeModal()">Fermer</button>
+                    </div>
+                </div>
+
+                <!-- Section droite du formulaire de la modale avec champs en lecture seule -->
+                <div class="modal-right-group">
+                    <div class="modal-row">
+                        <label for="modal_libelle_region">Région:</label>
+                        <input type="text" id="modal_libelle_region" name="LIBELLE_REGION" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_district">District:</label>
+                        <input type="text" id="modal_libelle_district" name="LIBELLE_DISTRICT" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_commune">Commune:</label>
+                        <input type="text" id="modal_libelle_commune" name="LIBELLE_COMMUNE" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_fokontany">Fokontany:</label>
+                        <input type="text" id="modal_libelle_fokontany" name="LIBELLE_FOKONTANY" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_bv">Bureau de vote:</label>
+                        <input type="text" id="modal_libelle_bv" name="LIBELLE_BV" readonly>
+                    </div>
+
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_etat">Etat:</label>
+                        <input type="text" id="modal_etat" name="ETAT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_validation">Responsable de validation:</label>
+                        <input type="text" id="modal_validation" name="" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_os">Responsable de la saisie effectuée:</label>
+                        <input type="text" id="modal_os" name="NOM_USERINFO" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_datemaj">Date de mise à jour:</label>
+                        <input type="text" id="modal_datemaj" name="DATEMAJ" readonly>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+
+    <div id="myModal1" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal1()">&times;</button>
+            <h2 class="header-title">MODIFICATION RENSEIGNEMENTS ÉLECTEUR</h2>
+            <form id="modal-form">
+                <!-- Section gauche du formulaire de la modale -->
+                <div class="modal-left-group">
+                    <div class="modal-row">
+                        <label for="modal_num_ligne1">Numéro de ligne:</label>
+                        <input type="text" id="modal_num_ligne1" name="NUM_LIGNE">
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_nomelect1">Nom:</label>
+                        <input type="text" id="modal_nomelect1" name="NOMELECT" oninput="this.value = this.value.toUpperCase()">
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_prenomelect1">Prénom:</label>
+                        <input type="text" id="modal_prenomelect1" name="PRENOMELECT" oninput="capitalizePrenom(this)">
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_datenaiss1">Date de Naissance:</label>
+                        <input type="text" id="modal_datenaiss1" name="DATENAISS">
+                    </div>
+
+                    <div class="modal-row">
+                       <label for="modal_nevers1">Né(e) vers:</label>
+                       <select id="modal_nevers1" name="NEVERS">
+                        <option value="" disabled selected>Choisir l'année</option>
+                        </select>
+                    </div>
+
+                    <div class="modal-row">
+                       <label for="modal_sexe1">Sexe:</label>
+                        <select id="modal_sexe1" name="SEXE">
+                         <option value="" disabled>Choisir le sexe</option>
+                         <option value="Masculin" {{ 'selected' if sexe == 'Masculin' }}>Masculin</option>
+                         <option value="Feminin" {{ 'selected' if sexe == 'Feminin' }}>Feminin</option>
+                        </select>
+                    </div>
+
+
+                     <div class="modal-row">
+                        <label for="modal_nom_pere_elect1">Père:</label>
+                        <input type="text" id="modal_nom_pere_elect1" name="NOMPEREELECT" oninput="capitalizePrenom(this)">
+                     <input type="checkbox" id="checkbox_pere" onchange="updateFatherLabel()">
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_nom_mere_elect1">Mère:</label>
+                        <input type="text" id="modal_nom_mere_elect1" name="NOMMEREELECT" oninput="capitalizePrenom(this)">
+                        <input type="checkbox" id="checkbox_mere" onchange="updateMotherLabel()">
+                     </div>
+
+
+                    <div class="modal-row">
+                        <label for="modal_recensement1">Date de Recensement:</label>
+                        <input type="text" id="modal_recensement1" name="DRECENSEMENT">
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_lieudeliv1">Lieu de Délivrance:</label>
+                        <input type="text" id="modal_lieudeliv1" name="LIEUDELIV">
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_observ">Observation:</label>
+                          <select id="modal_observ" name="OBSERVATION">
+                             <option value="" disabled>Choisir</option>
+                             <option value="Nouveau recensement electeur" {{ 'selected' if observation == 'Nouveau recensement electeur' }}>Nouveau recensement electeur</option>
+                             <option value="Nouveau titulaire CNI" {{ 'selected' if observation == 'Nouveau titulaire CNI' }}>Nouveau titulaire CNI</option>
+                             <option value="JSAN/CNI" {{ 'selected' if observation == 'JSAN/CNI' }}>JSAN/CNI</option>
+                             <option value="Omis" {{ 'selected' if observation == 'Omis' }}>Omis</option>
+                             <option value="Ordonnance du Tribunal" {{ 'selected' if observation == 'Ordonnance du Tribunal' }}>Ordonnance du Tribunal</option>
+                             <option value="Detenu" {{ 'selected' if observation == 'Detenu' }}>Detenu</option>
+                             <option value="Transfert" {{ 'selected' if observation == 'Transfert' }}>Transfert</option>
+                           </select>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_lieunaiss1">Lieu de Naissance:</label>
+                        <input type="text" id="modal_lieunaiss1" name="LIEUNAISS">
+                    </div>
+
+                 <div class="modal-row">
+                      <label for="modal_numcarnet1">Numero carnet:</label>
+                          <select id="modal_numcarnet1" name="LIBELLE_FOKONTANY" disabled>
+                              <option value="" disabled selected></option>
+                          </select>
+                                 <!-- Conteneur du spinner -->
+                        <div id="spinner" class="spinner disabled"></div>
+                  </div>
+
+
+
+                    <div class="modal-row">
+                        <label for="modal_nom_adresse1">Adresse:</label>
+                        <input type="text" id="modal_nom_adresse1" name="ADRESSE">
+                    </div>
+
+                    <!-- Boutons d'action dans la modale -->
+                    <div>
+                      <button type="button" class="save-button" onclick="submitUpdate()">Sauvegarder</button>
+                      <button type="button" class="modal-button cancel-button" onclick="closeModal1()">Annuler</button>
+                    </div>
+                </div>
+
+                <!-- Section droite du formulaire de la modale avec champs en lecture seule -->
+                <div class="modal-right-group">
+                    <div class="modal-row">
+                        <label for="modal_libelle_region1">Région:</label>
+                        <input type="text" id="modal_libelle_region1" name="LIBELLE_REGION" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_district1">District:</label>
+                        <input type="text" id="modal_libelle_district1" name="LIBELLE_DISTRICT" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_commune1">Commune:</label>
+                        <input type="text" id="modal_libelle_commune1" name="LIBELLE_COMMUNE" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_fokontany1">Fokontany:</label>
+                        <input type="text" id="modal_libelle_fokontany1" name="LIBELLE_FOKONTANY" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_bv1">Bureau de vote:</label>
+                        <input type="text" id="modal_libelle_bv1" name="LIBELLE_BV" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_cinelect1">CNI :</label>
+                        <input type="text" id="modal_cinelect1" name="CINELECT" pattern="[123457]\d{11}" title="Le CNE doit contenir 12 chiffres et commencer par 1, 2, 3, 4, 5 ou 7." required>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_num_feuillet1">Numéro Feuillet:</label>
+                        <input type="text" id="modal_num_feuillet1" name="NUM_FEUILLET">
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_num_serie_cin1">Numéro Série CNI:</label>
+                        <input type="text" id="modal_num_serie_cin1" name="NUM_SERIE_CIN">
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modalIdfelect1">ID Électeur:</label>
+                        <input type="text" id="modalIdfelect1" name="IDFELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+
+                    <div class="modal-row">
+                       <label style="display: flex; align-items: center;">
+                          <input type="checkbox" id="toggleSpinner">
+                          <span>Activer</span>
+                       </label>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<div id="myModal2" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-button" id="closeModal2">&times;</span>
+        <h2 class="header-title">Modification de Radiation</h2>
+        <div class="modal-row">
+            <label for="modal_radiation">Motif de radiation:</label>
+            <select id="modal_radiation" name="modal_radiation">
+                <option value="" disabled selected></option>
+                <option value="Changement de domicile">Changement de domicile</option>
+                <option value="Décès">Décès</option>
+                <option value="Condamnation définitive">Condamnation définitive</option>
+                <option value="Doublons">Doublon</option>
+                <option value="Doublon National">Doublon National</option>
+                <option value="Aliéné">Aliéné</option>
+                <option value="Transfert">Transfert</option>
+            </select>
+        </div>
+
+        <div class="modal-row">
+            <label for="DateRadiation">Date de radiation au niveau fokontany:</label>
+            <input type="text" id="DateRadiation" placeholder="Entrez une valeur">
+        </div>
+        <div class="modal-row">
+            <label for="NumCarnet">Numéro du carnet:</label>
+            <input type="text" id="NumCarnet" placeholder="Entrez une valeur">
+        </div>
+        <button id="radierButton">Radier</button>
+    </div>
+</div>
+
+
+<!-- Table des résultats -->
+<div id="results-container" class="hidden">
+    <h3>Résultats</h3>
+    <table id="results_table">
+        <thead>
+            <tr>
+                <th style="background-color: yellow; width: 15%;">CIN</th>
+                <th style="background-color: yellow; width: 15%;">Nom</th>
+                <th style="background-color: yellow; width: 15%;">Prénoms</th>
+                <th style="background-color: yellow; width: 15%;">Numéro Feuillet</th>
+                <th style="background-color: yellow; width: 15%;">Adresse</th>
+                <th style="background-color: yellow; width: 15%;">Numéro Carnet de Radiation</th>
+                <th style="background-color: yellow; width: 10%;">Action</th>
+                <th style="background-color: yellow; width: 10%;"></th>
+                <th style="background-color: yellow; width: 10%;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Les résultats seront ajoutés ici dynamiquement -->
+        </tbody>
+    </table>
+</div>
+
+<style>
+
+    h1 {
+    margin-top: 50px; /* Réduit l'espace au-dessus du titre */
+    font-size: 44px;  /* Ajuste la taille de la police si nécessaire */
+    }
+
+
+    .container {
+        display: flex;
+        gap: 20px;
+        padding-left: -20px; /* Ajustez la valeur selon vos besoins */
+    }
+
+    label {
+    flex: 1; /* Prend l'espace restant */
+    margin-right: 10px; /* Espace entre le label et le champ */
+    }
+
+    .selectors {
+        flex: 1;
+    }
+    .search-form {
+        flex: 2;
+        margin-left: 300px;
+    }
+    .form-group {
+        margin-bottom: 10px;
+    }
+    .search-input, .input-select {
+        width: 100%;
+        max-width: 250px; /* Réduit la largeur des champs de recherche */
+        padding: 8px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .search-button:hover {
+        background-color: #45a049; /* Couleur verte plus foncée au survol */
+    }
+    .hidden { display: none; }
+    .required {
+        color: red;
+        margin-left: 5px;
+    }
+    .input-select {
+        height: 40px; /* Ajuste la hauteur des sélecteurs */
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+
+    .search-input {
+    height: 30px;
+    flex: 1; /* Chaque champ prend une taille égale */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+label {
+    min-width: 230px;
+    text-align: left;
+    margin-right: 50px;
+}
+
+   /* Styles pour la superposition de la modale */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+    display: none;
+    z-index: 999; /* Assure que la modale est au-dessus des autres éléments */
+}
+
+
+/* Styles pour le contenu de la modale */
+.modal-content {
+    position: absolute;
+    top: 10%; /* Centre verticalement */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centre horizontalement */
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    width: 80%; /* Largeur du modal */
+    max-width: 800px; /* Largeur maximale du modal */
+    height: auto; /* Hauteur automatique pour le contenu */
+    max-height: 80%; /* Hauteur maximale pour le contenu */
+    overflow-y: auto; /* Permet le défilement si le contenu dépasse */
+    z-index: 1000; /* Assurez-vous que c'est au-dessus de la superposition */
+}
+
+/* Styles pour le bouton de fermeture */
+.close-button {
+    float: right;
+    cursor: pointer;
+    font-size: 40px;
+    color: red;
+    background: none;
+    border: none;
+}
+
+/* Styles pour l'en-tête h2 avec une classe spécifique */
+.header-title {
+    color: green; /* Change la couleur du texte en vert */
+    font-size: 24px; /* Ajuste la taille de la police si nécessaire */
+    font-weight: bold; /* Rend le texte en gras si désiré */
+    margin-bottom: 20px; /* Ajoute un espace sous l'en-tête */
+    text-align: center; /* Centre le texte horizontalement */
+}
+
+/* Styles pour le formulaire modal */
+#modal-form {
+    display: flex;
+    justify-content: space-between; /* Espace entre les groupes */
+    gap: 20px; /* Espace entre les groupes */
+}
+
+.modal-left-group,
+.modal-right-group {
+    width: 45%; /* Réduisez la largeur pour qu'elles soient plus proches */
+    display: inline-block;
+    vertical-align: top;
+}
+
+.modal-right-group {
+    margin-left: 10px; /* Ajustez cette valeur pour rapprocher les sections */
+}
+
+
+/* Styles pour les lignes du formulaire */
+.modal-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px; /* Espacement entre les lignes */
+}
+
+/* Styles pour les labels */
+.modal-row label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Styles pour les champs de saisie */
+.modal-row input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%; /* Utilise toute la largeur disponible */
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur totale */
+}
+
+/* Styles pour les boutons dans le modal */
+.modal-buttons {
+    display: flex;
+    gap: 5px; /* Espace entre les boutons */
+    margin-top: 5px; /* Espace au-dessus des boutons */
+}
+
+.modal-button {
+    padding: 8px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.save-button {
+    background-color: blue;
+    color: white;
+    padding: 8px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cancel-button {
+    background-color: grey;
+    color: white;
+}
+
+#modal_datemaj,
+#modal_os,
+#modal_validation,
+#modal_etat,
+#modal_nevers,
+#modal_datenaiss1
+#modal_datenaiss
+{
+    width: 50%; /* Réduit la largeur à 80% de la largeur par défaut */
+}
+
+#modal_num_ligne1,
+#modal_num_ligne{
+    width: 20%;
+}
+
+
+#modal_num_serie_cin,
+modal_num_serie_cin1,
+#modal_cinelect,
+#modal_cinelect1,
+#modal_num_feuillet,
+#modal_num_feuillet1,
+#modalIdfelect,
+#modalIdfelect1,
+#modal_lieudeliv,
+#modal_nom_adresse,
+#modal_lieunaiss,
+#modal_lieunaiss1,
+#modal_nom_mere_elect,
+#modal_nomelect,
+#modal_nomelect1,
+#modal_nevers1,
+#modal_prenomelect1,
+#modal_prenomelect,
+#{
+    width: 80%; /* Réduit la largeur à 80% de la largeur par défaut */
+}
+
+#modal_libelle_bv{
+    width: 100%;
+    max-width: 400px; /* Réduit la largeur à 80% de la largeur par défaut */
+}
+
+ .search-button {
+        background-color: #4CAF50; /* Couleur verte */
+        color: white;
+        padding: 8px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+.detail-button {
+    background-color: #4CAF50; /* Couleur de fond bleue pour "Détails" */
+    color: white; /* Couleur du texte en blanc */
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.edit-button {
+    background-color: #4CAF50; /* Couleur de fond verte pour "Éditer" */
+    color: white; /* Couleur du texte en blanc */
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.radiation-button {
+    background-color: #4CAF50; /* Couleur de fond orange pour "Radiation" */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button {
+    font-size: 14px; /* Ajuste la taille du texte si nécessaire */
+    margin: 0 5px; /* Espacement entre les boutons */
+}
+
+button:hover {
+    opacity: 0.8; /* Effet visuel lors du survol */
+}
+
+#radierButton {
+    width: 100px; /* Largeur fixe pour rendre le bouton moins large */
+    padding: 5px 10px; /* Ajuster le padding à l'intérieur du bouton */
+    font-size: 14px; /* Taille de police */
+    border-radius: 4px; /* Coins arrondis */
+    background-color: #4CAF50; /* Couleur de fond */
+    color: white; /* Couleur du texte */
+    border: none; /* Enlever la bordure par défaut */
+    cursor: pointer; /* Curseur pointer */
+    margin-top: 10px; /* Espacement supérieur pour un bon espacement */
+}
+
+#radierButton:hover {
+    background-color: #45a049; /* Couleur de fond au survol */
+}
+
+
+
+.spinner {
+    width: 20px; /* Largeur du spinner */
+    height: 20px; /* Hauteur du spinner */
+
+    display: none;
+
+}
+
+
+/* Afficher le spinner quand activé */
+.spinner.active {
+    display: inline-block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% du haut et centré */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.spinner1 {
+    width: 20px; /* Largeur du spinner */
+    display: inline-block; /* Gardez le spinner visible */
+    cursor: pointer; /* Indiquer que le spinner est cliquable */
+}
+
+.spinner-list {
+    margin: 0; /* Supprime les marges par défaut */
+    padding: 0; /* Supprime le padding par défaut */
+    list-style: none; /* Supprime les puces de la liste */
+    background-color: white; /* Fond blanc pour la liste */
+    border: 1px solid #ccc; /* Une bordure pour la liste */
+    position: absolute; /* Positionner la liste correctement */
+    z-index: 10; /* S'assurer qu'elle soit au-dessus d'autres éléments */
+    display: none; /* Cacher par défaut */
+}
+
+
+
+
+
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Charger les régions lors du chargement de la page
+    fetch('/get_regionsElect')
+        .then(response => response.json())
+        .then(data => {
+            const regionSelect = document.getElementById('modal_region');
+            data.forEach(region => {
+                const option = document.createElement('option');
+                option.value = region.code;
+                option.textContent = `${region.code}_${region.libelle}`;
+                regionSelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Erreur de chargement des régions:', error));
+
+    // Gestion du changement de région
+    document.getElementById('modal_region').addEventListener('change', function() {
+        const regionCode = this.value;
+        const districtSelect = document.getElementById('modal_district');
+        districtSelect.disabled = false;
+
+        fetch(`/get_districtElect/${regionCode}`)
+            .then(response => response.json())
+            .then(data => {
+                districtSelect.innerHTML = '<option value="" disabled selected></option>';
+                data.forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district.code;
+                    option.textContent = `${district.code}_${district.libelle}`;
+                    districtSelect.appendChild(option);
+                });
+
+                // Vider les listes déroulantes inférieures
+                const communeSelect = document.getElementById('modal_commune');
+                communeSelect.innerHTML = '<option value="" disabled selected></option>';
+                communeSelect.disabled = true;
+
+                const fokontanySelect = document.getElementById('modal_fokontany');
+                fokontanySelect.innerHTML = '<option value="" disabled selected></option>';
+                fokontanySelect.disabled = true;
+            })
+            .catch(error => console.error('Erreur de chargement des districts:', error));
+    });
+
+    // Gestion du changement de district
+    document.getElementById('modal_district').addEventListener('change', function() {
+        const districtCode = this.value;
+
+        fetch(`/get_communeElect/${districtCode}`)
+            .then(response => response.json())
+            .then(data => {
+                const communeSelect = document.getElementById('modal_commune');
+                communeSelect.innerHTML = '<option value="" disabled selected></option>';
+                data.forEach(commune => {
+                    const option = document.createElement('option');
+                    option.value = commune.CODE_COMMUNE;
+                    option.textContent = `${commune.CODE_COMMUNE}_${commune.LIBELLE_COMMUNE}`;
+                    communeSelect.appendChild(option);
+                });
+                communeSelect.disabled = false;
+
+                const fokontanySelect = document.getElementById('modal_fokontany');
+                fokontanySelect.innerHTML = '<option value="" disabled selected></option>';
+                fokontanySelect.disabled = true;
+            })
+            .catch(error => console.error('Erreur de chargement des communes:', error));
+    });
+
+    // Gestion du changement de commune
+    document.getElementById('modal_commune').addEventListener('change', function() {
+        const communeCode = this.value;
+
+        fetch(`/get_fokontanesElect/${communeCode}`)
+            .then(response => response.json())
+            .then(data => {
+                const fokontanySelect = document.getElementById('modal_fokontany');
+                fokontanySelect.innerHTML = '<option value="" disabled selected></option>';
+                data.forEach(fokontany => {
+                    const option = document.createElement('option');
+                    option.value = fokontany.CODE_FOKONTANY;
+                    option.textContent = `${fokontany.CODE_FOKONTANY}_${fokontany.LIBELLE_FOKONTANY}`;
+                    fokontanySelect.appendChild(option);
+                });
+                fokontanySelect.disabled = false;
+            })
+            .catch(error => console.error('Erreur de chargement des fokontany:', error));
+    });
+
+
+
+
+//recherche
+  document.getElementById('search_button').addEventListener('click', function() {
+    const form = document.getElementById('search-form-content');
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+
+    const fokontanySelect = document.getElementById('modal_fokontany');
+    const fokontanyCode = fokontanySelect.value;
+
+    if (fokontanyCode) {
+        data.fokontany_code = fokontanyCode;
+    }
+
+    console.log('Données de recherche avant l\'envoi:', JSON.stringify(data));
+
+    // Vérifiez si au moins un champ est rempli
+    const isAnyFieldFilled = Object.values(data).some(value => value && value.trim() !== '');
+
+    if (!isAnyFieldFilled) {
+        console.warn("Aucun champ rempli !");
+        alert("Veuillez remplir au moins un champ de recherche.");
+        return;
+    }
+
+    fetch('/search_electeurs', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Erreur réseau : ' + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Réponse du serveur:', data);
+        const resultsContainer = document.getElementById('results-container');
+        const resultsTableBody = document.querySelector('#results_table tbody');
+
+        // Réinitialiser les résultats précédents
+        resultsTableBody.innerHTML = '';
+
+        // Vérifier si des données sont retournées
+        if (Array.isArray(data) && data.length > 0) {
+            // Afficher le conteneur de résultats
+            resultsContainer.classList.remove('hidden');
+
+            // Ajouter chaque résultat dans la table
+            data.forEach(row => {
+                console.log('Ligne obtenue:', row);
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${row.cinelect || ''}</td>
+                    <td>${row.nomelect || ''}</td>
+                    <td>${row.prenomelect || ''}</td>
+
+                    <td>${row.num_feuillet || ''}</td>
+                    <td>${row.adresse || ''}</td>
+                    <td>${row.num_carnet || ''}</td>
+                    <td><button class="detail-button" data-id="${row.idfelect}">Détails</button></td>
+                    <td><button class="edit-button" data-id="${row.idfelect}">Éditer</button></td>
+                    <td><button class="radiation-button" data-id="${row.idfelect}">Radiation</button></td>
+                `;
+                resultsTableBody.appendChild(tr);
+            });
+
+            // Ajouter des événements pour les boutons "Détails", "Éditer", et "Radiation"
+            document.querySelectorAll('.detail-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const idfelect = this.getAttribute('data-id');
+                    openModal(idfelect);  // Appelle la fonction openModal avec l'ID
+                    // Logique pour le bouton "Détails"
+                    console.log('Afficher les détails pour ID:', idfelect);
+                });
+            });
+
+            document.querySelectorAll('.edit-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const idfelect = this.getAttribute('data-id');
+                    openModal1(idfelect);
+                    // Logique pour le bouton "Éditer"
+                    console.log('Éditer les données pour ID:', idfelect);
+                });
+            });
+
+
+       // Ouvrir le modal radiation
+document.querySelectorAll('.radiation-button').forEach(button => {
+    button.addEventListener('click', function() {
+        const id = this.getAttribute('data-id');
+        console.log('Marquer pour radiation ID:', id);
+
+        // Ouvrir le modal de radiation
+        const modal = document.getElementById('myModal2');
+        modal.style.display = 'block'; // Afficher le modal
+
+        // Assigner l'ID d'électeur à un attribut du modal ou d'une variable
+        modal.setAttribute('data-id', id);
+    });
+});
+
+// Gestion de la fermeture du modal
+document.getElementById('closeModal2').addEventListener('click', function() {
+    const modal = document.getElementById('myModal2');
+    modal.style.display = 'none'; // Masquer le modal
+});
+
+// Gestionnaire de clic pour le bouton Radier
+document.getElementById('radierButton').addEventListener('click', function() {
+    const modal = document.getElementById('myModal2');
+    const idfelect = modal.getAttribute('data-id'); // Récupérer l'ID d'électeur
+
+    // Ajouter un journal pour vérifier l'ID de l'électeur récupéré
+    console.log(`ID de l'électeur pour radiation: ${idfelect}`);
+
+    if (!idfelect) {
+        console.error("Erreur: l'ID de l'électeur est manquant.");
+        alert("Une erreur est survenue : l'ID de l'électeur est introuvable.");
+        return;
+    }
+
+    const motifRadiation = document.getElementById('modal_radiation').value;
+    const dateRadiation = document.getElementById('DateRadiation').value;
+    const numCarnet = document.getElementById('NumCarnet').value;
+
+    if (!motifRadiation || !dateRadiation || !numCarnet) {
+        console.error("Erreur: Un ou plusieurs champs sont manquants.");
+        alert('Veuillez remplir tous les champs avant de soumettre.');
+        return;
+    }
+
+    // Ajouter un journal pour vérifier les valeurs des champs
+    console.log({
+        IDFELECT: idfelect,
+        MotifRadiation: motifRadiation,
+        DateRadiation: dateRadiation,
+        NumCarnet: numCarnet
+    });
+
+    // Envoyer une requête POST avec les données
+    fetch(`/radiationElect/${idfelect}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            IDFELECT: idfelect,
+            MotifRadiation: motifRadiation,
+            DateRadiation: dateRadiation,
+            NumCarnet: numCarnet
+        }),
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log("Réponse du serveur: ", data);
+        if (data.error) {
+            console.error("Erreur du serveur:", data.error);
+            alert(data.error);
+        } else {
+            console.log("Message de réussite:", data.message);
+            alert(data.message);
+            location.reload(); // Actualiser la page après la réussite
+            modal.style.display = 'none'; // Fermer le modal après la réussite
+        }
+    })
+    .catch(error => {
+        console.error('Erreur de requête:', error);
+        alert('Une erreur est survenue.'); // Gérer l'erreur ici
+    });
+});
+
+// Gestionnaire de clic pour le spinner
+document.getElementById('spinner').addEventListener('click', function() {
+    const spinnerList = document.getElementById('spinnerList');
+    // Basculer l'affichage de la liste
+    spinnerList.style.display = spinnerList.style.display === 'block' ? 'none' : 'block'; // Toggle
+});
+
+        } else {
+            // Masquer le conteneur de résultats
+            resultsContainer.classList.add('hidden');
+            // Afficher une alerte indiquant qu'aucun résultat n'a été trouvé
+            alert("Aucun résultat trouvé!");
+        }
+    })
+    .catch(error => console.error('Erreur de recherche:', error));
+});
+
+
+});
+
+// Fonction pour ouvrir le modal de radiation
+function openRadiationModal(id) {
+    console.log('Marquer pour radiation ID:', id);
+    const modal = document.getElementById('myModal2');
+    if (modal) {
+        modal.style.display = 'block'; // Afficher le modal
+    }
+}
+
+
+
+function openModal(idfelect) {
+    fetch(`/get_detailsConsultation?idfelect=${idfelect}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+
+            if (data.error) {
+                alert(data.error);
+            } else {
+                // Liste des éléments et leurs valeurs
+                const elements = [
+                    { id: 'modal_idfelect', value: data.IDFELECT },
+                    { id: 'modal_nevers', value: data.NEVERS },
+                    { id: 'modal_sexe', value: data.SEXE },
+                    { id: 'modal_pere', value: data.NOMPEREELECT },
+                    { id: 'modal_etat', value: data.ETAT },
+                    { id: 'modal_observations', value: data.OBSERVATION },
+                    { id: 'modal_date_recensement', value: formatDate(data.DRECENSEMENT) },
+                    { id: 'modal_datedeliv', value: formatDate(data.DATEDELIV) },
+                    { id: 'modal_datemaj', value: formatDate(data.DATEMAJ) },
+                    { id: 'modal_os', value: data.NOM_USERINFO },
+                    { id: 'modal_num_feuillet', value: data.NUM_FEUILLET.trim() }, // Suppression des espaces
+                    { id: 'modal_nomelect', value: data.NOMELECT },
+                    { id: 'modal_prenomelect', value: data.PRENOMELECT },
+                    { id: 'modal_cinelect', value: data.CINELECT },
+                    { id: 'modal_datenaiss', value: formatDate(data.DATENAISS) || '' }, // Valeur par défaut si null
+                    { id: 'modal_lieudeliv', value: data.LIEUDELIV },
+                    { id: 'modal_num_serie_cin', value: data.NUM_SERIE_CIN },
+                    { id: 'modal_lieunaiss', value: data.LIEUNAISS },
+                    { id: 'modal_nom_mere_elect', value: data.NOMMEREELECT },
+                    { id: 'modal_num_ligne', value: data.NUM_LIGNE || '' }, // Valeur par défaut si null
+                    { id: 'modal_libelle_region', value: `${data.CODE_REGION} - ${data.LIBELLE_REGION}` },
+                    { id: 'modal_libelle_district', value: `${data.code_district} - ${data.LIBELLE_DISTRICT}` },
+                    { id: 'modal_libelle_commune', value: `${data.CODE_COMMUNE} - ${data.LIBELLE_COMMUNE}` },
+                    { id: 'modal_libelle_fokontany', value: `${data.CODE_FOKONTANY} - ${data.LIBELLE_FOKONTANY}` },
+                    { id: 'modal_libelle_bv', value: `${data.CODE_BV} - ${data.LIBELLE_BV}` },
+                    { id: 'modal_nom_adresse', value: data.ADRESSE },
+                ];
+
+                elements.forEach(({ id, value }) => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.value = value;
+                    } else {
+                        console.error(`Élément ${id} non trouvé`);
+                    }
+                });
+
+                // Afficher la modale
+                document.getElementById('myModal').style.display = 'block';
+            }
+        })
+        .catch(error => console.error('Erreur:', error));
+}
+
+
+
+function formatDate(dateString) {
+    if (dateString) {
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) return 'NULL';
+        return date.toLocaleDateString();
+    }
+    return '';
+}
+
+
+function openModal1(idfelect) {
+    const spinner = document.getElementById('spinner');
+
+    // Afficher le spinner lorsque le chargement commence
+    spinner.classList.remove('disabled');
+    spinner.classList.add('active');
+
+    fetch(`/get_edit_electeur?idfelect=${idfelect}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erreur de réseau');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log(data);
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+     // Formatage des données pour le champ modal_numcarnet1
+            const libelleFokontany = data.LIBELLE_FOKONTANY || '';
+            const numDocReference = data.NUMDOCREFERENCE || '';
+            const dateSaisie = data.DATESAISIE ? formatDate(data.DATESAISIE) : '';
+
+            // Création de la chaîne formatée
+            const formattedValue = `${libelleFokontany}_${numDocReference}_${dateSaisie}`;
+            console.log('Valeur avant remplissage modal_numcarnet1:', formattedValue);
+
+            // Remplissage du champ modal_numcarnet1
+            const modalNumCarnet1 = document.getElementById('modal_numcarnet1');
+            modalNumCarnet1.innerHTML = ''; // Réinitialiser le sélecteur
+
+            // Vérifiez si les données sont présentes
+            if (formattedValue.trim()) {
+                const defaultOption = document.createElement('option');
+                defaultOption.value = formattedValue; // Définir la valeur de l'option
+                defaultOption.textContent = formattedValue; // Afficher le texte formaté
+                defaultOption.selected = true; // Sélectionnée par défaut
+                modalNumCarnet1.appendChild(defaultOption);
+            }
+
+            // Ajouter des options supplémentaires si elles existent
+            if (data.options && Array.isArray(data.options) && data.options.length > 0) {
+                data.options.forEach(optionData => {
+                    const option = document.createElement('option');
+                    option.value = optionData.value; // Assurez-vous que optionData.value contient la valeur correcte
+                    option.textContent = optionData.label; // Assurez-vous que optionData.label contient le texte à afficher
+                    modalNumCarnet1.appendChild(option);
+                });
+            }
+
+
+
+            // Remplissage des champs de la modale avec les données récupérées
+            document.getElementById('modalIdfelect1').value = data.IDFELECT || '';
+            document.getElementById('modal_num_feuillet1').value = data.NUM_FEUILLET || '';
+            document.getElementById('modal_nomelect1').value = data.NOMELECT || '';
+            document.getElementById('modal_prenomelect1').value = data.PRENOMELECT || '';
+            document.getElementById('modal_cinelect1').value = data.CINELECT || '';
+            document.getElementById('modal_lieudeliv1').value = data.LIEUDELIV || '';
+            document.getElementById('modal_num_serie_cin1').value = data.NUM_SERIE_CIN || '';
+            document.getElementById('modal_lieunaiss1').value = data.LIEUNAISS || '';
+            document.getElementById('modal_nom_mere_elect1').value = data.NOMMEREELECT || '';
+            document.getElementById('modal_num_ligne1').value = data.NUM_LIGNE || '';
+            document.getElementById('modal_nom_adresse1').value = data.ADRESSE || '';
+            document.getElementById('modal_nom_pere_elect1').value = data.NOMPEREELECT || '';
+
+             // Remplissage du champ sexe
+            const sexeSelect = document.getElementById('modal_sexe1');
+            sexeSelect.value = data.SEXE || ''; // Utiliser une valeur vide par défaut si aucune valeur n'est fournie
+
+
+
+
+            // Remplissage des champs région, district, commune, fokontany, bureau de vote
+            document.getElementById('modal_libelle_region1').value = `${data.CODE_REGION || ''} _ ${data.LIBELLE_REGION || ''}`;
+            document.getElementById('modal_libelle_district1').value = `${data.code_district || ''} _ ${data.LIBELLE_DISTRICT || ''}`;
+            document.getElementById('modal_libelle_commune1').value = `${data.CODE_COMMUNE || ''} _ ${data.LIBELLE_COMMUNE || ''}`;
+            document.getElementById('modal_libelle_fokontany1').value = `${data.CODE_FOKONTANY || ''} _ ${data.LIBELLE_FOKONTANY || ''}`;
+            document.getElementById('modal_libelle_bv1').value = `${data.CODE_BV || ''} _ ${data.LIBELLE_BV || ''}`;
+
+            // Affichage des dates
+            document.getElementById('modal_datenaiss1').value = data.DATENAISS ? formatDate(data.DATENAISS) : '';
+            document.getElementById('modal_recensement1').value = data.DRECENSEMENT ? formatDate(data.DRECENSEMENT) : '';
+
+            // Gestion du champ NEVERS
+            const neversSelect = document.getElementById('modal_nevers1');
+            neversSelect.innerHTML = ''; // Réinitialiser le sélecteur
+
+            const emptyOption = document.createElement('option');
+            emptyOption.value = '';
+            emptyOption.textContent = 'NULL';
+            emptyOption.selected = !data.NEVERS;
+            emptyOption.disabled = !data.NEVERS;
+            neversSelect.appendChild(emptyOption);
+
+            const startYear = 1900;
+            const endYear = new Date().getFullYear();
+            for (let year = endYear; year >= startYear; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                neversSelect.appendChild(option);
+            }
+
+            if (data.NEVERS) {
+                neversSelect.value = data.NEVERS;
+            }
+
+            // Affichage de la modale
+            document.getElementById('myModal1').style.display = 'block';
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Une erreur est survenue lors du chargement des données.');
+        })
+        .finally(() => {
+            // Cacher le spinner après la fin du chargement
+            spinner.classList.remove('active');
+            spinner.classList.add('disabled');
+        });
+}
+
+
+function submitUpdate() {
+
+  // Récupérer la valeur du champ CINELECT
+    const cinelect = document.getElementById('modal_cinelect1').value;
+
+    // Définir le pattern de validation
+    const cinelectPattern = /^[123457]\d{11}$/;
+
+    // Vérifier si la valeur du champ CINELECT correspond au pattern
+    if (!cinelectPattern.test(cinelect)) {
+        alert('Le CNE doit contenir 12 chiffres et commencer par 1, 2, 3, 4, 5 ou 7.');
+        return; // Arrêter l'exécution de la fonction si la validation échoue
+    }
+
+    // Récupérer les valeurs des champs du formulaire
+    const formData = {
+        NUM_LIGNE: document.getElementById('modal_num_ligne1').value,
+        NOMELECT: document.getElementById('modal_nomelect1').value,
+        PRENOMELECT: document.getElementById('modal_prenomelect1').value,
+        DATENAISS: document.getElementById('modal_datenaiss1').value,
+        NEVERS: document.getElementById('modal_nevers1').value,
+        SEXE: document.getElementById('modal_sexe1').value,
+        NOMPEREELECT: document.getElementById('modal_nom_pere_elect1').value,
+        NOMMEREELECT: document.getElementById('modal_nom_mere_elect1').value,
+        DRECENSEMENT: document.getElementById('modal_recensement1').value,
+        LIEUDELIV: document.getElementById('modal_lieudeliv1').value,
+        OBSERVATION: document.getElementById('modal_observ').value,
+        LIEUNAISS: document.getElementById('modal_lieunaiss1').value,
+        ADRESSE: document.getElementById('modal_nom_adresse1').value,
+        CINELECT: document.getElementById('modal_cinelect1').value,
+        NUM_FEUILLET: document.getElementById('modal_num_feuillet1').value,
+        NUM_SERIE_CIN: document.getElementById('modal_num_serie_cin1').value,
+        IDFELECT: document.getElementById('modalIdfelect1').value,
+    };
+        console.log("Sexe:", formData.SEXE);  // Vérifiez ici
+
+    // Envoyer les données au serveur
+    fetch('/update_edit_electeur', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Success:', data);
+        closeModal1(); // Fermer la modale après la soumission
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+}
+
+
+
+// Remplir le spinner avec les années dynamiquement à l'initialisation
+function populateYears() {
+    const startYear = 1900;
+    const endYear = new Date().getFullYear(); // L'année en cours
+    const select = document.getElementById('modal_nevers1');
+
+    // Ajouter une option vide en haut du sélecteur
+    const emptyOption = document.createElement('option');
+    emptyOption.value = '';
+    emptyOption.textContent = 'Choisir l\'année'; // Texte pour l'option vide
+    emptyOption.selected = true; // Sélectionner par défaut
+    emptyOption.disabled = true; // Désactiver pour éviter qu'il soit sélectionné
+    select.appendChild(emptyOption);
+
+    // Ajouter les options pour les années
+    for (let year = endYear; year >= startYear; year--) {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        select.appendChild(option);
+    }
+}
+
+// Appeler populateYears pour initialiser le sélecteur des années
+populateYears();
+
+
+
+
+
+
+function closeModal1() {
+    document.getElementById('myModal1').style.display = 'none';
+}
+
+function closeModal() {
+    document.getElementById('myModal').style.display = 'none';
+}
+function closeModal2() {
+    document.getElementById('myModal2').style.display = 'none';
+}
+
+
+ ////(FEU)
+ function updateFatherLabel() {
+    const fatherInput = document.getElementById('modal_nom_pere_elect1');
+    const fatherCheckbox = document.getElementById('checkbox_pere');
+
+    if (fatherCheckbox.checked) {
+        if (!fatherInput.value.endsWith(' Feu')) {
+            fatherInput.value += ' (Feu)'; // Ajoute "Feu" à la fin du nom du père
+        }
+    } else {
+        fatherInput.value = fatherInput.value.replace(' (Feu)', ''); // Enlève "Feu" si la case n'est pas cochée
+    }
+}
+
+function updateMotherLabel() {
+    const motherInput = document.getElementById('modal_nom_mere_elect1');
+    const motherCheckbox = document.getElementById('checkbox_mere');
+
+    if (motherCheckbox.checked) {
+        if (!motherInput.value.endsWith(' Feu')) {
+            motherInput.value += ' (Feu)'; // Ajoute "Feu" à la fin du nom de la mère
+        }
+    } else {
+        motherInput.value = motherInput.value.replace(' (Feu)', ''); // Enlève "Feu" si la case n'est pas cochée
+    }
+}
+
+// Obtenir les éléments du DOM
+const checkbox = document.getElementById('toggleSpinner');
+const select = document.getElementById('modal_numcarnet1');
+const spinner = document.querySelector('.spinner'); // Sélectionner le spinner par sa classe
+
+// Ajout de l'événement pour activer/désactiver le spinner et le select
+checkbox.addEventListener('change', function() {
+    if (checkbox.checked) {
+        spinner.classList.remove('disabled'); // Activer le spinner
+        spinner.classList.add('active'); // Ajouter la classe active pour l'afficher
+        select.disabled = false; // Activer le select
+    } else {
+        spinner.classList.add('disabled'); // Désactiver (griser) le spinner
+        spinner.classList.remove('active'); // Enlever la classe active pour cacher
+        select.disabled = true; // Désactiver le select
+    }
+});
+
+
+ // Fonction pour capitaliser la première lettre de chaque mot (prénom)
+    function capitalizePrenom(input) {
+        // Convertit la valeur en minuscules
+        let value = input.value.toLowerCase();
+
+        // Sépare la chaîne de caractères en mots
+        let words = value.split(' ');
+
+        // Capitalise la première lettre de chaque mot
+        for (let i = 0; i < words.length; i++) {
+            if (words[i].length > 0) {
+                words[i] = words[i][0].toUpperCase() + words[i].substring(1);
+            }
+        }
+
+        // Rejoindre les mots et attribuer à input.value
+        input.value = words.join(' ');
+    }
+
+
+
+
+</script>
+
+{% endblock %}

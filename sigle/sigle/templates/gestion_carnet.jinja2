@@ -1,0 +1,422 @@
+{% extends "masterapp.jinja2" %}
+{% block content %}
+
+<style>
+    #detailsTable {
+        display: none;
+    }
+</style>
+
+
+<div class="container">
+
+    <!-- Formulaire pour la gestion des carnets -->
+    <h2>Gestion des Carnets</h2>
+
+    <form id="gestionCarnetForm" action="{{ request.route_url('gestion_carnet') }}" method="post">
+        <!-- Sélection de la région -->
+        <div class="form-group">
+            <label for="region">Région:</label>
+            <select id="region" name="region" class="form-control">
+                <option value="">-- Sélectionner une région --</option>
+                {% for region in regions %}
+                    <option value="{{ region.CODE_REGION }}">{{ region.CODE_REGION }}  {{ region.LIBELLE_REGION }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Sélection du district -->
+        <div class="form-group">
+            <label for="district">District:</label>
+            <select id="district" name="district" class="form-control" disabled>
+                <option value="">-- Sélectionner un district --</option>
+            </select>
+        </div>
+
+        <!-- Sélection de la commune -->
+        <div class="form-group">
+            <label for="commune">Commune:</label>
+            <select id="commune" name="commune" class="form-control" disabled>
+                <option value="">-- Sélectionner une commune --</option>
+            </select>
+        </div>
+
+        <!-- Sélection de la fokontany -->
+        <div class="form-group">
+            <label for="fokontany">Fokontany:</label>
+            <select id="fokontany" name="fokontany" class="form-control" disabled>
+                <option value="">-- Sélectionner une fokontany --</option>
+            </select>
+        </div>
+
+        <!-- Nombre de carnets reçus -->
+        <div class="form-group">
+            <label for="nbr_recu">Nombre de Carnets Reçus:</label>
+            <input type="number" id="nbr_recu" name="nbr_recu" class="form-control" required>
+        </div>
+
+        <!-- Nombre de carnets dispatchés -->
+        <div class="form-group">
+            <label for="nbr_dispatch">Nombre de Carnets Dispatchés:</label>
+            <input type="number" id="nbr_dispatch" name="nbr_dispatch" class="form-control" required>
+        </div>
+
+        <!-- Date de dispatch -->
+        <div class="form-group">
+            <label for="date_dispatch">Date de Dispatch:</label>
+            <input type="date" id="date_dispatch" name="date_dispatch" class="form-control" required>
+        </div>
+
+        <!-- Bouton d'envoi -->
+        <button type="submit" id="addNumCarnet" class="btn btn-primary">Enregistrer le nombre de carnets dispatchés</button>
+    </form>
+
+    <!-- Formulaire pour l'ajout du numéro du carnet -->
+    <h3>Ajouter le Numéro du Carnet</h3>
+    <form id="ajoutDocReferenceForm" action="{{ request.route_url('ajout_doc_reference') }}" method="post">
+
+        <input type="hidden" id="idfdispatch" name="idfdispatch">
+
+        <!-- Numéro du carnet -->
+        <div class="form-group">
+            <label for="num_doc_reference">Numéro du Carnet:</label>
+            <input type="text" id="num_doc_reference" name="num_doc_reference" class="form-control" required>
+        </div>
+
+        <!-- Date du carnet -->
+        <div class="form-group">
+            <label for="date_doc_reference">Date du Carnet:</label>
+            <input type="date" id="date_doc_reference" name="date_doc_reference" class="form-control" required>
+        </div>
+
+        <!-- Compteur -->
+        <div class="form-group">
+            <label for="compteur">Compteur:</label>
+            <input type="number" id="compteur" name="compteur" class="form-control" required>
+        </div>
+
+        <!-- Bouton d'ajout -->
+        <button type="submit" id="saveDispatch" class="btn btn-success">Ajouter le numéro du carnet</button>
+    </form>
+
+    <h3>Détails Carnet</h3>
+<table id="detailsTable" class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Fokontany </th>
+            <th>Numéro du Carnet </th>
+            <th>Compteur</th>
+            <th>Statut (REMONTÉ)</th>
+            <th>REMONTÉ</th>
+            <th>Annuler</th>
+            <th>Supprimer</th>
+        </tr>
+    </thead>
+    <tbody id="docReferenceDetails">
+
+    </tbody>
+</table>
+
+
+</div>
+
+<!-- Modal pour afficher les messages de succès ou d'erreur -->
+<div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="messageModalLabel">Message</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="modal-message-body">
+        <!-- Le message de succès ou d'erreur sera inséré ici -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const regionSelect = document.getElementById('region');
+    const districtSelect = document.getElementById('district');
+    const communeSelect = document.getElementById('commune');
+    const fokontanySelect = document.getElementById('fokontany');
+    const numDocReferenceInput = document.getElementById('num_doc_reference');
+    const dateDocReferenceInput = document.getElementById('date_doc_reference');
+    const compteurInput = document.getElementById('compteur');
+    const nbrRecuInput = document.getElementById('nbr_recu');
+    const nbrDispatchInput = document.getElementById('nbr_dispatch');
+    const dateDispatchInput = document.getElementById('date_dispatch');
+    const addNumCarnetBtn = document.getElementById('addNumCarnet');
+    const saveDispatchBtn = document.getElementById('saveDispatch');
+
+    function formatDateForInput(dateStr) {
+        if (!dateStr) return '';
+        const [day, month, year] = dateStr.split('/').map(Number);
+        return `${year + 2000}-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}`;
+    }
+
+    function updateTable(carnets) {
+        const tableBody = document.getElementById('docReferenceDetails');
+        const table = document.getElementById('detailsTable');
+        tableBody.innerHTML = ''; // Clear existing rows
+
+        if (carnets && carnets.length > 0) {
+            table.style.display = 'table';
+
+            carnets.forEach(carnet => {
+                const formattedDateDocReference = carnet.DATEDOCREFERENCE ? carnet.DATEDOCREFERENCE.split(' ')[0] : '';
+                const iddocref = carnet.IDFDOCREFERENCE;
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${carnet.LIBELLE_FOKONTANY || ''}</td>
+                    <td>${carnet.NUMDOCREFERENCE || ''} du ${formattedDateDocReference || ''}</td>
+                    <td>${carnet.COMPTEUR || ''}</td>
+                    <td>${carnet.REMONTÉ === 'R' ? 'Oui' : 'Non'}</td>
+                    <td>
+                        <button onclick="markAsReturned('${iddocref}')">Retourner</button>
+                    </td>
+                    <td>
+                        <button onclick="annulerDocReference('${carnet.IDFDOCREFERENCE}')">Annuler</button>
+                    </td>
+                    <td>
+                        <button onclick="supprimerDispatchCarnet('${carnet.IDFDISPATCH}')">Supprimer</button>
+                    </td>
+                `;
+                tableBody.appendChild(newRow);
+            });
+        } else {
+            table.style.display = 'none'; // Hide the table if no data
+        }
+    }
+
+    regionSelect.addEventListener('change', async function () {
+        const regionCode = this.value;
+        if (regionCode) {
+            const response = await fetch(`/api/districts?region=${regionCode}`);
+            const districts = await response.json();
+            districtSelect.innerHTML = '<option value="">-- Sélectionner un district --</option>';
+            districts.forEach(district => {
+                const option = document.createElement('option');
+                option.value = district.code_district;
+                option.textContent = district.code_district + " " + district.libelle_district;
+                districtSelect.appendChild(option);
+            });
+            districtSelect.disabled = false;
+        }
+    });
+
+    districtSelect.addEventListener('change', async function () {
+        const districtCode = this.value;
+        if (districtCode) {
+            const response = await fetch(`/api/communes?district=${districtCode}`);
+            const communes = await response.json();
+            communeSelect.innerHTML = '<option value="">-- Sélectionner une commune --</option>';
+            communes.forEach(commune => {
+                const option = document.createElement('option');
+                option.value = commune.CODE_COMMUNE;
+                option.textContent = commune.CODE_COMMUNE + " " + commune.LIBELLE_COMMUNE;
+                communeSelect.appendChild(option);
+            });
+            communeSelect.disabled = false;
+        }
+    });
+
+    communeSelect.addEventListener('change', async function () {
+        const communeCode = this.value;
+        if (communeCode) {
+            const response = await fetch(`/api/fokontanies?commune=${communeCode}`);
+            const fokontanies = await response.json();
+            fokontanySelect.innerHTML = '<option value="">-- Sélectionner une fokontany --</option>';
+            fokontanies.forEach(fokontany => {
+                const option = document.createElement('option');
+                option.value = fokontany.CODE_FOKONTANY;
+                option.textContent = fokontany.CODE_FOKONTANY + " " + fokontany.LIBELLE_FOKONTANY;
+                fokontanySelect.appendChild(option);
+            });
+            fokontanySelect.disabled = false;
+        }
+    });
+
+    fokontanySelect.addEventListener('change', async function () {
+    // Réinitialiser les champs
+    numDocReferenceInput.value = '';
+    dateDocReferenceInput.value = '';
+    compteurInput.value = '';
+    nbrRecuInput.value = '';
+    nbrDispatchInput.value = '';
+    dateDispatchInput.value = '';
+
+    const fokontanyCode = this.value;
+        if (fokontanyCode) {
+            try {
+                const response = await fetch(`/api/fokontany_details?fokontany=${fokontanyCode}`);
+                const result = await response.json();
+                console.log(result); // Vérifie le résultat pour voir l'objet complet
+
+                if (result.latestDetails) {
+                    const latestDetails = result.latestDetails;
+
+                    nbrRecuInput.value = latestDetails.NBR_RECU || '';
+                    nbrDispatchInput.value = latestDetails.NBR_DISPATCH || '';
+                    dateDispatchInput.value = formatDateForInput(latestDetails.DATE_DISPATCH) || '';
+                    document.getElementById('idfdispatch').value = latestDetails.IDFDISPATCH;
+                }
+
+                // Mettre à jour le tableau avec la liste des carnets
+                if (result.carnets && result.carnets.length > 0) {
+                    updateTable(result.carnets);
+                } else {
+                    updateTable([]); // Réinitialise la table si aucun carnet n'est trouvé
+                }
+
+            } catch (error) {
+                console.error('Error fetching fokontany details:', error);
+            }
+        }
+    });
+
+
+    // Initial state update
+    updateTable([]);
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var successMessage = '{{ request.session.pop_flash("success")|join(" ")|escape }}';
+    var errorMessage = '{{ request.session.pop_flash("error")|join(" ")|escape }}';
+
+    if (successMessage || errorMessage) {
+        var modalBody = document.getElementById('modal-message-body');
+        var messageModal = new bootstrap.Modal(document.getElementById('messageModal'));
+
+        if (successMessage) {
+            modalBody.innerHTML = '<p class="text-success">' + successMessage + '</p>';
+            var messageModalElement = document.getElementById('messageModal');
+            messageModalElement.addEventListener('hidden.bs.modal', function () {
+            location.reload();
+            });
+        } else if (errorMessage) {
+            modalBody.innerHTML = '<p class="text-danger">' + errorMessage + '</p>';
+        }
+
+        // Afficher la modal avec le message
+        messageModal.show();
+    }
+
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('ajoutDocReferenceForm');
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevent form from submitting the default way
+
+        const formData = new FormData(form);
+
+        fetch('{{ request.route_url('ajout_doc_reference') }}', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            const modalBody = document.getElementById('modal-message-body');
+            const messageModal = new bootstrap.Modal(document.getElementById('messageModal'));
+
+            if (data.status === 'success') {
+                modalBody.innerHTML = '<p class="text-success">' + data.message + '</p>';
+            } else {
+                modalBody.innerHTML = '<p class="text-danger">' + data.message + '</p>';
+            }
+
+            // Afficher le modal
+            messageModal.show();
+
+            // Ajouter un écouteur d'événement pour recharger la page lorsque le modal est fermé
+            //messageModal._element.addEventListener('hidden.bs.modal', function () {
+            //    location.reload();
+            //});
+        })
+        .catch(error => {
+            console.error('Error:', error);
+        });
+    });
+});
+
+</script>
+
+<script>
+function showModal(data) {
+    const modalBody = document.getElementById('modal-message-body');
+    const messageModal = new bootstrap.Modal(document.getElementById('messageModal'));
+
+    if (data.status === 'success') {
+        modalBody.innerHTML = '<p class="text-success">' + data.message + '</p>';
+    } else {
+        modalBody.innerHTML = '<p class="text-danger">' + data.message + '</p>';
+    }
+
+    // Show the modal
+    messageModal.show();
+}
+
+async function markAsReturned(idfDocReference) {
+    try {
+        const response = await fetch(`/api/update_remonte`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ idfDocReference })
+        });
+
+        const data = await response.json();
+        showModal(data);
+    } catch (error) {
+        console.error('Erreur lors de la mise à jour:', error);
+        showModal({ status: 'error', message: 'Une erreur est survenue lors de la mise à jour.' });
+    }
+}
+
+async function annulerDocReference(idfDocReference) {
+    if (confirm('Êtes-vous sûr de vouloir annuler cette ligne ?')) {
+        try {
+            const params = new URLSearchParams({ idfDocReference });
+            const response = await fetch(`/api/delete_docreference?${params.toString()}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+            showModal(data);
+        } catch (error) {
+            console.error('Erreur lors de la suppression:', error);
+            showModal({ status: 'error', message: 'Une erreur est survenue lors de l\'annulation.' });
+        }
+    }
+}
+
+async function supprimerDispatchCarnet(idfDispatch) {
+    if (confirm('Êtes-vous sûr de vouloir supprimer ce dispatch ?')) {
+        try {
+            const params = new URLSearchParams({ idfDispatch });
+            const response = await fetch(`/api/delete_dispatchcarnet?${params.toString()}`, {
+                method: 'DELETE'
+            });
+
+            const data = await response.json();
+            showModal(data);
+        } catch (error) {
+            console.error('Erreur lors de la suppression:', error);
+            showModal({ status: 'error', message: 'Une erreur est survenue lors de la suppression.' });
+        }
+    }
+}
+</script>
+
+{% endblock %}

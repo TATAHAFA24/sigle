@@ -1,0 +1,591 @@
+{% extends "masterapp.jinja2" %}
+
+{% block content %}
+    <div >
+    <h1>Traitement des doublons</h1>
+       <form method="post" action="{{ request.route_url('traiteDoublon') }}" id="doublonForm" style="margin-top: 0;">
+            <table border="1" style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color: yellow; color: black;">
+                        <th style="padding: 5px; text-align: left;">Sélection</th>
+                        <th style="padding: 5px; text-align: left;">Options</th>
+                    </tr>
+                </thead>
+                <tbody>
+                   {% for i in range(13) %}
+                <tr>
+                    <td style="padding: 2px; text-align: center;">
+                        <input type="radio" name="selected_error" value="{{ i }}" style="width: 20px; height: 20px;" onchange="document.getElementById('doublonForm').submit();">
+                    </td>
+                    <td style="padding: 1px;">{{ [
+                        'CIN :',
+                        'CIN, Nom :',
+                        'CIN, Prénom :',
+                        'CIN, Date de naissance/né(e) vers :',
+                        'Nom, Date de naissance/né(e) vers :',
+                        'Prénoms, Date de naissance/né(e) vers :',
+                        'Nom, Prénoms, Mère :',
+                        'Nom, Prénoms, Filiation :',
+                        'Nom, Prénoms, Date de naissance/né(e) vers :',
+                        'Nom, Prénoms, Date de naissance/né(e) vers, Filiation :',
+                        'Nom, Prénoms, CIN, Date de naissance/né(e) vers :',
+                        'Nom, Prénoms, Mère, Père :',
+                        'Nom, Prénoms, Profession :'
+                    ][i] }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+       </form>
+    </div>
+
+    <!-- Tableau des résultats -->
+    <div style="margin-top: 20px;">
+        {% if results %}
+            <h2>Résultats</h2>
+            <p style="color: blue; font-weight: bold;">Nombre de résultats : {{ data_count }}</p> <!-- Affichage du nombre de résultats en bleu et en gras -->
+
+            <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                    <tr style="background-color: yellow; color: black;">
+
+                        <th style="padding: 1px;">Nom</th>
+                        <th style="padding: 5px;">Prenom</th>
+                        <th style="padding: 5px;">CNI</th>
+                        <th style="padding: 5px;">Date de Naissance</th>
+                        <th style="padding: 5px;">Père</th>
+                        <th style="padding: 5px;">Mère</th>
+                        <th style="padding: 5px;">N° de serie CIN</th>
+                        <th style="padding: 5px;">Action</th>
+                        <th style="padding: 5px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                     {% for row in results %}
+            <tr style="background-color: white; color: black;">
+
+                <td style="padding: 5px; font-weight: bold;">{{ row.NOMELECT }}</td>
+                <td style="padding: 5px; font-weight: bold;">{{ row.PRENOMELECT }}</td>
+                <td style="padding: 5px; font-weight: bold;">{{ row.CINELECT }}</td>
+                <td style="padding: 5px; font-weight: bold;">
+                    {% if row.DATENAISS %}
+                        {% if row.DATENAISS is string %}
+                            {{ row.DATENAISS }}
+                        {% else %}
+                            {{ row.DATENAISS.strftime('%Y-%m-%d') }}
+                        {% endif %}
+                    {% else %}
+                        Non renseigné
+                    {% endif %}
+                </td>
+                <td style="padding: 5px; font-weight: bold;">{{ row.NOMPEREELECT }}</td>
+                <td style="padding: 5px; font-weight: bold;">{{ row.NOMMEREELECT }}</td>
+                <td style="padding: 5px; font-weight: bold;">{{ row.NUM_SERIE_CIN }}</td>
+                <td>
+                <button class="detail-button" onclick="openModal('{{ row.IDFELECT }}')">Détail</button></td>
+                <td>
+                   <button class="btn-supprimer" onclick="deleteElecteur('{{ row.IDFELECT }}')">X</button>
+                 </td>
+                 </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <form method="post" action="{{ request.route_url('traiteDoublon') }}" style="margin-top: 20px;">
+                <input type="hidden" name="selected_error" value="{{ request.POST.get('selected_error', '') }}">
+                <input type="hidden" name="export_excel" value="true">
+                <button type="submit" style="padding: 4px 10px; font-size: 16px; background-color: green; color: white;">Télécharger en Excel</button>
+            </form>
+
+           {% else %}
+        {% if show_alert %}
+            <div style="color: red; font-weight: bold;">Aucun résultat trouvé!</div>
+        {% endif %}
+    {% endif %}
+
+    </div>
+
+     <!-- Modale pour la modification des renseignements d'un électeur -->
+    <div>
+    <div id="myModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">&times;</button>
+            <h2 class="header-title">RENSEIGNEMENTS ÉLECTEUR</h2>
+            <form id="modal-form">
+                <!-- Section gauche du formulaire de la modale -->
+                <div class="modal-left-group">
+                    <div class="modal-row">
+                        <label for="modal_num_ligne">Numéro de ligne:</label>
+                        <input type="text" id="modal_num_ligne" name="NUM_LIGNE" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_nomelect">Nom:</label>
+                        <input type="text" id="modal_nomelect" name="NOMELECT" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_prenomelect">Prénom:</label>
+                        <input type="text" id="modal_prenomelect" name="PRENOMELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_datenaiss">Date de Naissance:</label>
+                        <input type="text" id="modal_datenaiss" name="DATENAISS" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_nevers">Né(e) vers:</label>
+                        <input type="text" id="modal_nevers" name="NEVERS" readonly>
+                    </div>
+
+                      <div class="modal-row">
+                        <label for="modal_lieunaiss">Lieu de Naissance:</label>
+                        <input type="text" id="modal_lieunaiss" name="LIEUNAISS" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_sexe">Sexe:</label>
+                        <input type="text" id="modal_sexe" name="SEXE" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_pere">Père:</label>
+                        <input type="text" id="modal_pere" name="NOMPEREELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_nom_adresse">Adresse:</label>
+                        <input type="text" id="modal_nom_adresse" name="ADRESSE" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_nom_mere_elect">Mère:</label>
+                        <input type="text" id="modal_nom_mere_elect" name="NOMMEREELECT" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_cinelect">CNI:</label>
+                        <input type="text" id="modal_cinelect" name="CINELECT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_datedeliv">Date de délivrance CIN:</label>
+                        <input type="text" id="modal_datedeliv" name="DATEDELIV" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_lieudeliv">Lieu de Délivrance CIN:</label>
+                        <input type="text" id="modal_lieudeliv" name="LIEUDELIV" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_num_serie_cin">Numéro Série CNI:</label>
+                        <input type="text" id="modal_num_serie_cin" name="NUM_SERIE_CIN" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_date_recensement">Date de recensement:</label>
+                        <input type="text" id="modal_date_recensement" name="DRECENSEMENT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_observations">Observations:</label>
+                        <input type="text" id="modal_observations" name="OBSERVATION" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_num_feuillet">Numéro Feuillet:</label>
+                        <input type="text" id="modal_num_feuillet" name="NUM_FEUILLET" readonly>
+                    </div>
+
+                     <div class="modal-row">
+                        <label for="modal_idfelect">ID:</label>
+                        <input type="text" id="modal_idfelect" name="IDFELECT" readonly>
+                    </div>
+
+                    <!-- Boutons d'action dans la modale -->
+                    <div>
+                     <button type="button" class="modal-button cancel-button" onclick="closeModal()">Fermer</button>
+                    </div>
+                </div>
+
+                <!-- Section droite du formulaire de la modale avec champs en lecture seule -->
+                <div class="modal-right-group">
+                    <div class="modal-row">
+                        <label for="modal_libelle_region">Région:</label>
+                        <input type="text" id="modal_libelle_region" name="LIBELLE_REGION" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_district">District:</label>
+                        <input type="text" id="modal_libelle_district" name="LIBELLE_DISTRICT" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_commune">Commune:</label>
+                        <input type="text" id="modal_libelle_commune" name="LIBELLE_COMMUNE" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_fokontany">Fokontany:</label>
+                        <input type="text" id="modal_libelle_fokontany" name="LIBELLE_FOKONTANY" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_libelle_bv">Bureau de vote:</label>
+                        <input type="text" id="modal_libelle_bv" name="LIBELLE_BV" readonly>
+                    </div>
+
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for=""></label>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_etat">Etat:</label>
+                        <input type="text" id="modal_etat" name="ETAT" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_validation">Responsable de validation:</label>
+                        <input type="text" id="modal_validation" name="" readonly>
+                    </div>
+                    <div class="modal-row">
+                        <label for="modal_os">Responsable de la saisie effectuée:</label>
+                        <input type="text" id="modal_os" name="NOM_USERINFO" readonly>
+                    </div>
+
+                    <div class="modal-row">
+                        <label for="modal_datemaj">Date de mise à jour:</label>
+                        <input type="text" id="modal_datemaj" name="DATEMAJ" readonly>
+                    </div>
+
+
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+
+ <style>
+
+ .detail-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 6px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+   /* Styles pour la superposition de la modale */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+    display: none;
+    z-index: 999; /* Assure que la modale est au-dessus des autres éléments */
+}
+
+/* Styles pour le contenu de la modale */
+.modal-content {
+    position: absolute;
+    top: 50%; /* Centre verticalement */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centre horizontalement */
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    width: 80%; /* Largeur du modal */
+    max-width: 800px; /* Largeur maximale du modal */
+    height: auto; /* Hauteur automatique pour le contenu */
+    max-height: 80%; /* Hauteur maximale pour le contenu */
+    overflow-y: auto; /* Permet le défilement si le contenu dépasse */
+    z-index: 1000; /* Assurez-vous que c'est au-dessus de la superposition */
+}
+
+/* Styles pour le bouton de fermeture */
+.close-button {
+    float: right;
+    cursor: pointer;
+    font-size: 40px;
+    color: red;
+    background: none;
+    border: none;
+}
+
+/* Styles pour l'en-tête h2 avec une classe spécifique */
+.header-title {
+    color: green; /* Change la couleur du texte en vert */
+    font-size: 24px; /* Ajuste la taille de la police si nécessaire */
+    font-weight: bold; /* Rend le texte en gras si désiré */
+    margin-bottom: 20px; /* Ajoute un espace sous l'en-tête */
+    text-align: center; /* Centre le texte horizontalement */
+}
+
+/* Styles pour le formulaire modal */
+#modal-form {
+    display: flex;
+    justify-content: space-between; /* Espace entre les groupes */
+    gap: 20px; /* Espace entre les groupes */
+}
+
+.modal-left-group,
+.modal-right-group {
+    width: 45%; /* Réduisez la largeur pour qu'elles soient plus proches */
+    display: inline-block;
+    vertical-align: top;
+}
+
+.modal-right-group {
+    margin-left: 10px; /* Ajustez cette valeur pour rapprocher les sections */
+}
+
+
+/* Styles pour les lignes du formulaire */
+.modal-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px; /* Espacement entre les lignes */
+}
+
+/* Styles pour les labels */
+.modal-row label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Styles pour les champs de saisie */
+.modal-row input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    width: 100%; /* Utilise toute la largeur disponible */
+    box-sizing: border-box; /* Inclut le padding et la bordure dans la largeur totale */
+}
+
+/* Styles pour les boutons dans le modal */
+.modal-buttons {
+    display: flex;
+    gap: 5px; /* Espace entre les boutons */
+    margin-top: 5px; /* Espace au-dessus des boutons */
+}
+
+.modal-button {
+    padding: 8px 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.save-button {
+    background-color: blue;
+    color: white;
+}
+
+.cancel-button {
+    background-color: grey;
+    color: white;
+}
+
+
+#modal_cinelect,
+#modal_num_feuillet,
+#modal_datenaiss,
+#modal_num_serie_cin,
+#modal_datenaiss,
+#modal_num_serie_cin,
+#modal_nevers,
+#modal_sexe,
+#modal_datedeliv,
+#modal_datemaj,
+#modal_date_recensement,
+#modal_cinelect,
+#modal_etat,
+#modal_os,
+#modal_idfelect
+{
+    width: 50%;
+}
+
+#modal_num_ligne{
+    width: 20%;
+}
+
+#modal_lieudeliv,
+#modal_pere,
+#modal_lieunaiss,
+#modal_nom_adresse,
+#modal_nom_mere_elect,
+#modal_nomelect,
+#modal_prenomelect
+{
+    width: 80%; /* Réduit la largeur à 80% de la largeur par défaut */
+}
+
+#modal_observations
+{
+    width: 100%; /* Réduit la largeur à 80% de la largeur par défaut */
+}
+
+
+#modal_libelle_bv{
+    width: 100%;
+    max-width: 400px; /* Réduit la largeur à 80% de la largeur par défaut */
+}
+
+
+    </style>
+
+<script>
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Les mois commencent à 0
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+
+function openModal(idfelect) {
+    // Requête AJAX pour récupérer les informations de l'électeur
+    fetch(`/get_electeur_details?idfelect=${idfelect}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert(data.error);
+            } else {
+                // Remplir les champs de la modale avec les données récupérées
+
+                document.getElementById('modal_idfelect').value = data.IDFELECT;
+
+
+                document.getElementById('modal_nevers').value = data.NEVERS;
+                document.getElementById('modal_sexe').value = data.SEXE;
+                document.getElementById('modal_pere').value = data.NOMPEREELECT;
+                document.getElementById('modal_etat').value = data.ETAT;
+                document.getElementById('modal_observations').value = data.OBSERVATION;
+                document.getElementById('modal_date_recensement').value = formatDate(data.DRECENSEMENT);
+                document.getElementById('modal_datedeliv').value = formatDate(data.DATEDELIV);
+                document.getElementById('modal_datemaj').value = formatDate(data.DATEMAJ);
+                document.getElementById('modal_os').value = data.NOM_USERINFO;
+                document.getElementById('modal_num_feuillet').value = data.NUM_FEUILLET;
+                document.getElementById('modal_nomelect').value = data.NOMELECT;
+                document.getElementById('modal_prenomelect').value = data.PRENOMELECT;
+                document.getElementById('modal_cinelect').value = data.CINELECT;
+                document.getElementById('modal_datenaiss').value = formatDate(data.DATENAISS);
+                document.getElementById('modal_lieudeliv').value = data.LIEUDELIV;
+                document.getElementById('modal_num_serie_cin').value = data.NUM_SERIE_CIN;
+                document.getElementById('modal_lieunaiss').value = data.LIEUNAISS;
+                document.getElementById('modal_nom_mere_elect').value = data.NOMMEREELECT;
+                document.getElementById('modal_num_ligne').value = data.NUM_LIGNE;
+                document.getElementById('modal_libelle_region').value = `${data.CODE_REGION} - ${data.LIBELLE_REGION}`;
+                document.getElementById('modal_libelle_district').value = `${data.code_district} - ${data.LIBELLE_DISTRICT}`;
+                document.getElementById('modal_libelle_commune').value = `${data.CODE_COMMUNE} - ${data.LIBELLE_COMMUNE}`;
+                document.getElementById('modal_libelle_fokontany').value = `${data.CODE_FOKONTANY} - ${data.LIBELLE_FOKONTANY}`;
+                document.getElementById('modal_libelle_bv').value = `${data.CODE_BV} - ${data.LIBELLE_BV}`;
+                document.getElementById('modal_nom_adresse').value = data.ADRESSE;
+
+                // Afficher la modale
+                document.getElementById('myModal').style.display = 'block';
+            }
+        })
+        .catch(error => console.error('Erreur:', error));
+}
+
+
+function closeModal() {
+    document.getElementById('myModal').style.display = 'none';
+}
+
+function submitUpdate() {
+    const form = document.getElementById('modal-form');
+    if (!form) {
+        console.error('Le formulaire n\'a pas été trouvé');
+        return;
+    }
+
+    const formData = new FormData(form);
+    const data = {};
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+
+    console.log('Données envoyées:', data);  // Vérifiez ce qui est envoyé
+
+    fetch('/update_electeur_info', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Erreur de réseau');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            alert('Les données ont été mises à jour avec succès.');
+            closeModal();  // Assurez-vous que closeModal() est défini
+        } else {
+            alert('Erreur lors de la mise à jour des données : ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        alert('Une erreur est survenue.');
+    });
+}
+
+function deleteElecteur(idfelect) {
+    console.log("IDFELECT à supprimer :", idfelect);
+    if (confirm("Êtes-vous sûr de vouloir supprimer cet électeur ?")) {
+        fetch(`/delete_electeur?idfelect=${idfelect}`, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Électeur supprimé avec succès !");
+                location.reload(); // Recharge la page pour refléter les changements
+            } else {
+                alert("Erreur lors de la suppression : " + data.error);
+            }
+        })
+        .catch(error => console.error('Erreur:', error));
+    }
+}
+
+
+        window.onload = function() {
+        // Vérifiez si un message d'alerte est présent et si aucun résultat n'est affiché
+        var alertMessage = {{ request.session.pop_flash('alert') | tojson }};
+
+        // Si le message d'alerte est présent, affichez l'alerte uniquement si data_count est 0
+        if (alertMessage && {{ data_count }} == 0) {
+            alert(alertMessage);
+        }
+    };
+   </script>
+
+{% endblock %}
+
